@@ -6,13 +6,14 @@ import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/site/ProductCard";
 import { CATEGORIES, PRODUCTS } from "@/lib/catalog";
 
-type CatalogSearch = { cat?: string; q?: string };
+type CatalogSearch = { cat?: string | undefined; q?: string | undefined };
 
 export const Route = createFileRoute("/catalogo")({
   validateSearch: (search: Record<string, unknown>): CatalogSearch => ({
-    cat: typeof search.cat === "string" ? search.cat : undefined,
-    q: typeof search.q === "string" ? search.q : undefined,
+    cat: typeof search["cat"] === "string" ? (search["cat"] as string) : undefined,
+    q: typeof search["q"] === "string" ? (search["q"] as string) : undefined,
   }),
+
   head: () => ({
     meta: [
       { title: "Catálogo en línea | Artículos Ferreteros de Puebla" },
