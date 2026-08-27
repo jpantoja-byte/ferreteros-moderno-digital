@@ -1,0 +1,58 @@
+import { Link } from "@tanstack/react-router";
+import { CATEGORIES } from "@/lib/catalog";
+
+export function Footer() {
+  return (
+    <footer className="surface-steel mt-24">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-4">
+        <div>
+          <p className="font-display text-xl font-bold uppercase">Artículos Ferreteros de Puebla</p>
+          <p className="mt-3 text-sm opacity-80">
+            Más de 30 años surtiendo obra, plomería e industria en Puebla con precios justos y
+            entrega sin cargo en la zona metropolitana.
+          </p>
+        </div>
+
+        <div>
+          <p className="eyebrow text-primary">Líneas</p>
+          <ul className="mt-3 space-y-1.5 text-sm opacity-85">
+            {CATEGORIES.slice(0, 6).map((c) => (
+              <li key={c.slug}>
+                <Link to="/catalogo" search={{ cat: c.slug }} className="hover:text-primary">
+                  {c.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <p className="eyebrow text-primary">Matriz</p>
+          <address className="mt-3 space-y-1 text-sm not-italic opacity-85">
+            <p>Calle 25 Sur 1710, Rivera de Santiago</p>
+            <p>C.P. 72410 Puebla, Pue.</p>
+            <p>Tel. 222 237 3450</p>
+            <p>cotizaciones@gcf.mx</p>
+          </address>
+        </div>
+
+        <div>
+          <p className="eyebrow text-primary">Sucursal Plomber</p>
+          <address className="mt-3 space-y-1 text-sm not-italic opacity-85">
+            <p>Calle 11 Norte 3603, Santa María</p>
+            <p>C.P. 72080 Puebla, Pue.</p>
+            <p>Tel. 222 232 4882</p>
+            <p>plomber@gcf.mx</p>
+          </address>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs opacity-70 md:flex-row md:items-center md:justify-between">
+          <p>© {new Date().getFullYear()} Artículos Ferreteros de Puebla S.A. de C.V.</p>
+          <p>Pagos seguros con tarjeta de crédito, débito y 6 MSI participantes.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
