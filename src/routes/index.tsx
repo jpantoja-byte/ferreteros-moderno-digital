@@ -97,7 +97,7 @@ function Index() {
       </section>
 
       {/* Beneficios */}
-      <section className="mx-auto -mt-10 max-w-7xl px-4">
+      <section className="relative z-10 mx-auto -mt-10 max-w-7xl px-4">
         <div className="grid gap-4 rounded-xl border bg-card p-6 shadow-lift md:grid-cols-4">
           {BENEFITS.map((b) => (
             <div key={b.title} className="flex gap-3">
