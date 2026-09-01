@@ -35,7 +35,7 @@ export const Route = createFileRoute("/")({
 });
 
 const BENEFITS = [
-  { icon: Truck, title: "Entrega sin cargo", text: "En toda la zona metropolitana de Puebla, mismo día en pedidos antes de las 13:00." },
+  { icon: Truck, title: "Pedidos 24/7, entrega en horario comercial", text: "Compra en línea a cualquier hora; entregamos sin cargo en la zona metropolitana Lun–Vie 8:00–18:00 y Sáb 8:30–14:00." },
   { icon: CreditCard, title: "Pago en línea seguro", text: "Tarjeta de crédito, débito y 6 meses sin intereses con bancos participantes." },
   { icon: BadgeCheck, title: "Marcas certificadas", text: "Rotoplas, Helvex, Urrea, Truper, Nacobre, Calorex y más, con garantía." },
   { icon: Wrench, title: "Asesoría técnica", text: "Personal especializado en hidráulica, gas y bombeo para tu proyecto." },
@@ -84,7 +84,7 @@ function Index() {
               {[
                 ["30+", "años de experiencia"],
                 ["8", "líneas de producto"],
-                ["24 h", "surtido de pedidos"],
+                ["24/7", "levanta tu pedido en línea"],
               ].map(([k, v]) => (
                 <div key={v}>
                   <dt className="font-display text-3xl font-bold text-primary">{k}</dt>
@@ -175,7 +175,7 @@ function Index() {
             </p>
             <ul className="mt-6 space-y-3 text-sm">
               {[
-                [Clock, "Surtido en 24 horas para productos en existencia"],
+                [Clock, "Pedidos las 24 horas; entregas en horario comercial"],
                 [ShieldCheck, "Facturación electrónica inmediata"],
                 [CreditCard, "Crédito empresarial para clientes recurrentes"],
               ].map(([Icon, text]) => {
