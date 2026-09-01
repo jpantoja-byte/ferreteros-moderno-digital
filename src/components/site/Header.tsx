@@ -50,7 +50,7 @@ export function Header() {
                 Artículos Ferreteros
               </span>
               <span className="block text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-                de Puebla · desde 1990
+                de Puebla · desde 1992
               </span>
             </span>
           </Link>

@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { CATEGORIES } from "@/lib/catalog";
+import { getAnniversaryYears } from "@/lib/company";
 import logo from "@/assets/logo-gcf.png";
 
 export function Footer() {
+  const years = getAnniversaryYears();
   return (
     <footer className="surface-steel mt-24">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-4">
