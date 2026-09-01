@@ -13,6 +13,7 @@ import entregaImg from "@/assets/entrega.jpg";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/site/ProductCard";
 import { CATEGORIES, PRODUCTS, waLink } from "@/lib/catalog";
+import { getAnniversaryYears } from "@/lib/company";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,7 +28,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Más de 30 años surtiendo obra e industria en Puebla. Compra en línea con pago seguro y entrega sin cargo.",
+          `Celebramos ${getAnniversaryYears()} años surtiendo obra e industria en Puebla. Compra en línea con pago seguro y entrega sin cargo.`,
       },
     ],
   }),
