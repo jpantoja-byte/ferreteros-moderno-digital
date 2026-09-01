@@ -71,6 +71,43 @@ function Nosotros() {
           ))}
         </div>
 
+        <div className="mt-16 rounded-xl border bg-card p-8 shadow-card md:p-10">
+          <p className="eyebrow text-primary">Nuestro fundador</p>
+          <h2 className="mt-2 text-4xl font-bold uppercase">Alejandro Castell Romero</h2>
+          <p className="mt-4 text-muted-foreground">
+            La historia de Artículos Ferreteros de Puebla comienza con la visión de Alejandro
+            Castell Romero, quien entendió antes que nadie que el plomero, el constructor y la
+            industria poblana necesitaban un proveedor que combinara existencia real, asesoría
+            técnica honesta y precios justos. Con esa convicción abrió en 1990 una pequeña bodega de
+            conexiones hidráulicas que hoy es una de las casas ferreteras especializadas más
+            reconocidas de la ciudad.
+          </p>
+          <p className="mt-4 text-muted-foreground">
+            Su liderazgo se ha distinguido por anticiparse al mercado: fue de los primeros en la
+            región en incorporar sistemas modernos de tubería para agua y gas, en profesionalizar la
+            venta a constructoras e industria y en impulsar la transformación digital de la empresa
+            hacia la venta en línea con pedidos disponibles las 24 horas.
+          </p>
+          <blockquote className="mt-6 border-l-4 border-primary pl-4 font-display text-xl uppercase leading-snug">
+            “Vender material es fácil; lo valioso es que el cliente regrese porque le cumpliste.”
+            <footer className="mt-2 font-sans text-sm normal-case tracking-normal text-muted-foreground">
+              Alejandro Castell Romero, fundador
+            </footer>
+          </blockquote>
+          <div className="mt-8 grid gap-6 sm:grid-cols-3">
+            {[
+              ["Visión de largo plazo", "Construyó una empresa pensada para trascender generaciones."],
+              ["Cercanía con el cliente", "Relaciones de confianza de décadas con plomeros y constructoras."],
+              ["Innovación constante", "Nuevas líneas, nuevas marcas y hoy comercio electrónico propio."],
+            ].map(([t, d]) => (
+              <div key={t}>
+                <p className="font-semibold">{t}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
         <div className="mt-16">
           <h2 className="text-4xl font-bold uppercase">Línea del tiempo</h2>
           <ol className="mt-8 space-y-6 border-l-2 border-border pl-6">
