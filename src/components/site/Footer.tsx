@@ -16,8 +16,11 @@ export function Footer() {
             height={109}
             className="h-14 w-auto"
           />
+          <p className="mt-4 inline-flex rounded-full bg-primary px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary-foreground">
+            Celebrando {years} años · desde agosto de 1992
+          </p>
           <p className="mt-4 max-w-md text-sm opacity-80">
-            Más de 30 años surtiendo obra, plomería e industria en Puebla con precios justos y
+            {years} años surtiendo obra, plomería e industria en Puebla con precios justos y
             entrega sin cargo en la zona metropolitana.
           </p>
         </div>
