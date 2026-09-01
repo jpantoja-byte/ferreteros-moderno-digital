@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { getAnniversaryYears } from "@/lib/company";
 import heroImg from "@/assets/hero-ferreteria.jpg";
 
 export const Route = createFileRoute("/nosotros")({
