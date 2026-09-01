@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useCart } from "@/lib/cart";
 import { waLink } from "@/lib/catalog";
+import logo from "@/assets/logo-gcf.png";
 
 const NAV = [
   { to: "/", label: "Inicio" },
@@ -19,7 +20,10 @@ export function Header() {
     <header className="sticky top-0 z-40 w-full">
       <div className="surface-steel hidden text-xs md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2">
-          <p>Lun–Vie 8:00–18:00 · Sáb 8:30–14:00 · Entrega sin cargo en zona metropolitana</p>
+          <p>
+            Pedidos en línea las 24 horas · Entregas en horario comercial: Lun–Vie 8:00–18:00, Sáb
+            8:30–14:00
+          </p>
           <div className="flex items-center gap-4">
             <a className="hover:text-primary" href="tel:+522222373450">
               Tel. 222 237 3450
@@ -34,9 +38,13 @@ export function Header() {
       <div className="border-b bg-card/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
           <Link to="/" className="flex items-center gap-3">
-            <span className="surface-primary grid size-10 place-items-center rounded-md font-display text-xl font-bold">
-              AF
-            </span>
+            <img
+              src={logo}
+              alt="Artículos Ferreteros de Puebla"
+              width={159}
+              height={109}
+              className="h-11 w-auto"
+            />
             <span className="leading-none">
               <span className="block font-display text-lg font-bold uppercase tracking-wide">
                 Artículos Ferreteros
