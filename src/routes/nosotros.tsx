@@ -10,7 +10,7 @@ export const Route = createFileRoute("/nosotros")({
       {
         name: "description",
         content:
-          "Más de 30 años como empresa líder del ramo ferretero en Puebla, especialistas en tubería, conexiones para agua y gas, griferías y bombeo.",
+          `${getAnniversaryYears()} años como empresa líder del ramo ferretero en Puebla, especialistas en tubería, conexiones para agua y gas, griferías y bombeo.`,
       },
       { property: "og:title", content: "Nuestra historia | Artículos Ferreteros de Puebla" },
       {
@@ -24,8 +24,8 @@ export const Route = createFileRoute("/nosotros")({
 
 const HITOS = [
   [
-    "1990",
-    "Alejandro Castell Romero abre la primera bodega en Puebla especializada en conexiones hidráulicas.",
+    "Agosto 1992",
+    "Alejandro Castell Romero inicia operaciones con la primera bodega en Puebla especializada en conexiones hidráulicas.",
   ],
   ["2004", "Ampliamos la línea a bombeo, calentadores y almacenamiento de agua."],
   ["2013", "Consolidamos el área de plomería profesional y venta a constructoras e industria."],
@@ -33,6 +33,7 @@ const HITOS = [
 ];
 
 function Nosotros() {
+  const years = getAnniversaryYears();
   return (
     <div>
       <section className="relative isolate overflow-hidden">
