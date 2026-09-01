@@ -22,9 +22,12 @@ export const Route = createFileRoute("/nosotros")({
 });
 
 const HITOS = [
-  ["1990", "Abrimos nuestra primera bodega en Puebla especializada en conexiones hidráulicas."],
+  [
+    "1990",
+    "Alejandro Castell Romero abre la primera bodega en Puebla especializada en conexiones hidráulicas.",
+  ],
   ["2004", "Ampliamos la línea a bombeo, calentadores y almacenamiento de agua."],
-  ["2013", "Nace Plomber como sucursal enfocada en plomería profesional."],
+  ["2013", "Consolidamos el área de plomería profesional y venta a constructoras e industria."],
   ["2026", "Lanzamos nuestra tienda en línea con pago con tarjeta y entrega programada."],
 ];
 
