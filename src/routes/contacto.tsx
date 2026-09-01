@@ -15,7 +15,7 @@ export const Route = createFileRoute("/contacto")({
       {
         name: "description",
         content:
-          "Escríbenos por WhatsApp, teléfono o correo. Sucursales en 25 Sur 1710 y 11 Norte 3603, Puebla. Lun–Vie 8:00–18:00, Sáb 8:30–14:00.",
+          "Escríbenos por WhatsApp, teléfono o correo. Matriz en 25 Sur 1710, Puebla. Pedidos en línea 24 h; entregas Lun–Vie 8:00–18:00 y Sáb 8:30–14:00.",
       },
       { property: "og:title", content: "Contacto | Artículos Ferreteros de Puebla" },
       {
@@ -86,12 +86,6 @@ function Contacto() {
               tel: "222 237 3450",
               mail: "cotizaciones@gcf.mx",
             },
-            {
-              nombre: "Sucursal · Plomber S.A. de C.V.",
-              dir: "Calle 11 Norte 3603, Santa María, C.P. 72080 Puebla, Pue.",
-              tel: "222 232 4882",
-              mail: "plomber@gcf.mx",
-            },
           ].map((s) => (
             <div key={s.nombre} className="rounded-lg border bg-card p-6 shadow-card">
               <h2 className="text-xl font-bold uppercase">{s.nombre}</h2>
@@ -113,10 +107,12 @@ function Contacto() {
 
           <div className="rounded-lg border bg-card p-6 shadow-card">
             <h2 className="flex items-center gap-2 text-xl font-bold uppercase">
-              <Clock className="size-5 text-primary" /> Horario
+              <Clock className="size-5 text-primary" /> Pedidos y entregas
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              Lunes a viernes de 8:00 a 18:00 h · Sábado de 8:30 a 14:00 h
+              Puedes levantar tu pedido en línea o por WhatsApp las 24 horas, todos los días. Las
+              entregas y el surtido en mostrador se realizan únicamente en horario comercial: lunes
+              a viernes de 8:00 a 18:00 h y sábado de 8:30 a 14:00 h.
             </p>
           </div>
 

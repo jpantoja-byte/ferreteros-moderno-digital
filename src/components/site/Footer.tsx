@@ -1,13 +1,20 @@
 import { Link } from "@tanstack/react-router";
 import { CATEGORIES } from "@/lib/catalog";
+import logo from "@/assets/logo-gcf.png";
 
 export function Footer() {
   return (
     <footer className="surface-steel mt-24">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-4">
-        <div>
-          <p className="font-display text-xl font-bold uppercase">Artículos Ferreteros de Puebla</p>
-          <p className="mt-3 text-sm opacity-80">
+        <div className="md:col-span-2">
+          <img
+            src={logo}
+            alt="Artículos Ferreteros de Puebla"
+            width={159}
+            height={109}
+            className="h-14 w-auto"
+          />
+          <p className="mt-4 max-w-md text-sm opacity-80">
             Más de 30 años surtiendo obra, plomería e industria en Puebla con precios justos y
             entrega sin cargo en la zona metropolitana.
           </p>
@@ -34,16 +41,10 @@ export function Footer() {
             <p>Tel. 222 237 3450</p>
             <p>cotizaciones@gcf.mx</p>
           </address>
-        </div>
-
-        <div>
-          <p className="eyebrow text-primary">Sucursal Plomber</p>
-          <address className="mt-3 space-y-1 text-sm not-italic opacity-85">
-            <p>Calle 11 Norte 3603, Santa María</p>
-            <p>C.P. 72080 Puebla, Pue.</p>
-            <p>Tel. 222 232 4882</p>
-            <p>plomber@gcf.mx</p>
-          </address>
+          <p className="mt-4 text-sm opacity-85">
+            Levanta tu pedido en línea las 24 horas. Las entregas se realizan únicamente en horario
+            comercial: Lun–Vie 8:00–18:00 y Sáb 8:30–14:00.
+          </p>
         </div>
       </div>
 
