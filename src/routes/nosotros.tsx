@@ -50,8 +50,11 @@ function Nosotros() {
           <h1 className="mt-3 text-5xl font-bold uppercase md:text-6xl">
             Una empresa poblana de tradición
           </h1>
+          <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-1.5 text-sm font-semibold uppercase tracking-wider text-primary-foreground">
+            Celebrando nuestro {years}° aniversario · desde agosto de 1992
+          </p>
           <p className="mt-5 max-w-2xl opacity-85">
-            Con más de 30 años en el ramo ferretero, somos una empresa líder en la ciudad de Puebla
+            Con {years} años en el ramo ferretero, somos una empresa líder en la ciudad de Puebla
             con la convicción de brindar un excelente servicio con precios justos y competitivos,
             ofreciendo lo más reciente en sistemas de tubería y conexiones para agua, gas y
             griferías.
