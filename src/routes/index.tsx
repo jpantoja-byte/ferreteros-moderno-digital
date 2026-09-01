@@ -13,6 +13,7 @@ import entregaImg from "@/assets/entrega.jpg";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/site/ProductCard";
 import { CATEGORIES, PRODUCTS, waLink } from "@/lib/catalog";
+import { getAnniversaryYears } from "@/lib/company";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,7 +28,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Más de 30 años surtiendo obra e industria en Puebla. Compra en línea con pago seguro y entrega sin cargo.",
+          `Celebramos ${getAnniversaryYears()} años surtiendo obra e industria en Puebla. Compra en línea con pago seguro y entrega sin cargo.`,
       },
     ],
   }),
@@ -43,6 +44,7 @@ const BENEFITS = [
 
 function Index() {
   const destacados = PRODUCTS.filter((p) => p.highlight);
+  const years = getAnniversaryYears();
 
   return (
     <>
@@ -58,14 +60,17 @@ function Index() {
         <div className="absolute inset-0 bg-steel/85" />
         <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-24 md:grid-cols-[1.1fr_.9fr] md:py-32">
           <div className="text-steel-foreground">
-            <p className="eyebrow text-primary">Puebla · desde 1990</p>
+            <p className="eyebrow text-primary">Puebla · desde agosto de 1992</p>
+            <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-1.5 text-sm font-semibold uppercase tracking-wider text-primary-foreground">
+              Celebrando nuestro {years}° aniversario
+            </p>
             <h1 className="mt-3 text-5xl font-bold uppercase leading-[0.95] md:text-7xl">
               Todo para hidráulica,
               <br />
               gas y ferretería
             </h1>
             <p className="mt-5 max-w-xl text-base opacity-85 md:text-lg">
-              Más de 30 años abasteciendo plomeros, constructoras e industria con precios justos.
+              {years} años abasteciendo plomeros, constructoras e industria con precios justos.
               Ahora también puedes armar tu pedido, pagarlo en línea y recibirlo sin costo.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -82,7 +87,7 @@ function Index() {
             </div>
             <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/15 pt-6">
               {[
-                ["30+", "años de experiencia"],
+                [`${years}`, "años de experiencia"],
                 ["8", "líneas de producto"],
                 ["24/7", "levanta tu pedido en línea"],
               ].map(([k, v]) => (

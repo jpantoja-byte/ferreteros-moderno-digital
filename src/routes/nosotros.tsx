@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { getAnniversaryYears } from "@/lib/company";
 import heroImg from "@/assets/hero-ferreteria.jpg";
 
 export const Route = createFileRoute("/nosotros")({
@@ -9,7 +10,7 @@ export const Route = createFileRoute("/nosotros")({
       {
         name: "description",
         content:
-          "Más de 30 años como empresa líder del ramo ferretero en Puebla, especialistas en tubería, conexiones para agua y gas, griferías y bombeo.",
+          `${getAnniversaryYears()} años como empresa líder del ramo ferretero en Puebla, especialistas en tubería, conexiones para agua y gas, griferías y bombeo.`,
       },
       { property: "og:title", content: "Nuestra historia | Artículos Ferreteros de Puebla" },
       {
@@ -23,8 +24,8 @@ export const Route = createFileRoute("/nosotros")({
 
 const HITOS = [
   [
-    "1990",
-    "Alejandro Castell Romero abre la primera bodega en Puebla especializada en conexiones hidráulicas.",
+    "Agosto 1992",
+    "Alejandro Castell Romero inicia operaciones con la primera bodega en Puebla especializada en conexiones hidráulicas.",
   ],
   ["2004", "Ampliamos la línea a bombeo, calentadores y almacenamiento de agua."],
   ["2013", "Consolidamos el área de plomería profesional y venta a constructoras e industria."],
@@ -32,6 +33,7 @@ const HITOS = [
 ];
 
 function Nosotros() {
+  const years = getAnniversaryYears();
   return (
     <div>
       <section className="relative isolate overflow-hidden">
@@ -48,8 +50,11 @@ function Nosotros() {
           <h1 className="mt-3 text-5xl font-bold uppercase md:text-6xl">
             Una empresa poblana de tradición
           </h1>
+          <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-1.5 text-sm font-semibold uppercase tracking-wider text-primary-foreground">
+            Celebrando nuestro {years}° aniversario · desde agosto de 1992
+          </p>
           <p className="mt-5 max-w-2xl opacity-85">
-            Con más de 30 años en el ramo ferretero, somos una empresa líder en la ciudad de Puebla
+            Con {years} años en el ramo ferretero, somos una empresa líder en la ciudad de Puebla
             con la convicción de brindar un excelente servicio con precios justos y competitivos,
             ofreciendo lo más reciente en sistemas de tubería y conexiones para agua, gas y
             griferías.
@@ -78,7 +83,8 @@ function Nosotros() {
             La historia de Artículos Ferreteros de Puebla comienza con la visión de Alejandro
             Castell Romero, quien entendió antes que nadie que el plomero, el constructor y la
             industria poblana necesitaban un proveedor que combinara existencia real, asesoría
-            técnica honesta y precios justos. Con esa convicción abrió en 1990 una pequeña bodega de
+            técnica honesta y precios justos. Con esa convicción inició operaciones en agosto de
+            1992 con una pequeña bodega de
             conexiones hidráulicas que hoy es una de las casas ferreteras especializadas más
             reconocidas de la ciudad.
           </p>
