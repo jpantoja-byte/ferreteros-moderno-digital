@@ -83,7 +83,8 @@ function Nosotros() {
             La historia de Artículos Ferreteros de Puebla comienza con la visión de Alejandro
             Castell Romero, quien entendió antes que nadie que el plomero, el constructor y la
             industria poblana necesitaban un proveedor que combinara existencia real, asesoría
-            técnica honesta y precios justos. Con esa convicción abrió en 1990 una pequeña bodega de
+            técnica honesta y precios justos. Con esa convicción inició operaciones en agosto de
+            1992 con una pequeña bodega de
             conexiones hidráulicas que hoy es una de las casas ferreteras especializadas más
             reconocidas de la ciudad.
           </p>
