@@ -25,7 +25,7 @@ export const Route = createFileRoute("/nosotros")({
 const HITOS = [
   [
     "Agosto 1992",
-    "Alejandro Castell Romero inicia operaciones con la primera bodega en Puebla especializada en conexiones hidráulicas.",
+    "Alejandro Castell Romero inicia operaciones con la primera bodega en Puebla especializada en ferretería en general.",
   ],
   ["2004", "Ampliamos la línea a bombeo, calentadores y almacenamiento de agua."],
   ["2013", "Consolidamos el área de plomería profesional y venta a constructoras e industria."],
@@ -85,7 +85,7 @@ function Nosotros() {
             industria poblana necesitaban un proveedor que combinara existencia real, asesoría
             técnica honesta y precios justos. Con esa convicción inició operaciones en agosto de
             1992 con una pequeña bodega de
-            conexiones hidráulicas que hoy es una de las casas ferreteras especializadas más
+            ferretería que hoy es una de las casas ferreteras especializadas más
             reconocidas de la ciudad.
           </p>
           <p className="mt-4 text-muted-foreground">
