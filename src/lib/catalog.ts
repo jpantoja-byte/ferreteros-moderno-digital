@@ -1,3 +1,26 @@
+import tuboPvc from "@/assets/products/tubo-pvc.jpg";
+import tuboCpvc from "@/assets/products/tubo-cpvc.jpg";
+import codoCobre from "@/assets/products/codo-cobre.jpg";
+import valvulaEsfera from "@/assets/products/valvula-esfera.jpg";
+import monomandoLavabo from "@/assets/products/monomando-lavabo.jpg";
+import regadera from "@/assets/products/regadera.jpg";
+import wcCeramico from "@/assets/products/wc-ceramico.jpg";
+import cintaTeflon from "@/assets/products/cinta-teflon.jpg";
+import pegamentoPvc from "@/assets/products/pegamento-pvc.jpg";
+import mangueraGas from "@/assets/products/manguera-gas.jpg";
+import reguladorGas from "@/assets/products/regulador-gas.jpg";
+import medidorAgua from "@/assets/products/medidor-agua.jpg";
+import bombaPresurizadora from "@/assets/products/bomba-presurizadora.jpg";
+import bombaSumergible from "@/assets/products/bomba-sumergible.jpg";
+import calentadorPaso from "@/assets/products/calentador-paso.jpg";
+import calentadorSolar from "@/assets/products/calentador-solar.jpg";
+import tinaco from "@/assets/products/tinaco.jpg";
+import cisterna from "@/assets/products/cisterna.jpg";
+import rotomartillo from "@/assets/products/rotomartillo.jpg";
+import llavesEspanolas from "@/assets/products/llaves-espanolas.jpg";
+import cableThw from "@/assets/products/cable-thw.jpg";
+import centroCarga from "@/assets/products/centro-carga.jpg";
+
 export type Category = {
   slug: string;
   name: string;
@@ -13,6 +36,7 @@ export type Product = {
   unit: string;
   sku: string;
   stock: number;
+  image: string;
   highlight?: boolean;
   description: string;
 };
@@ -38,8 +62,9 @@ export const PRODUCTS: Product[] = [
     unit: "tramo",
     sku: "TUB-PVC-04",
     stock: 120,
+    image: tuboPvc,
     highlight: true,
-    description: "Tubo sanitario de PVC serie 25 para drenaje, campana integrada.",
+    description: "Tubo sanitario de PVC serie 25 para drenaje, con campana integrada.",
   },
   {
     id: "tub-cpvc-13",
@@ -50,6 +75,7 @@ export const PRODUCTS: Product[] = [
     unit: "tramo",
     sku: "TUB-CPVC-13",
     stock: 210,
+    image: tuboCpvc,
     description: "Resistente a alta temperatura, ideal para líneas de agua caliente.",
   },
   {
@@ -61,7 +87,8 @@ export const PRODUCTS: Product[] = [
     unit: "pieza",
     sku: "CON-CU-19",
     stock: 480,
-    description: "Conexión soldable de cobre tipo M, uso hidráulico y gas.",
+    image: codoCobre,
+    description: "Conexión soldable de cobre tipo M para uso hidráulico y gas.",
   },
   {
     id: "val-esfera-13",
@@ -72,8 +99,9 @@ export const PRODUCTS: Product[] = [
     unit: "pieza",
     sku: "VAL-BR-13",
     stock: 95,
+    image: valvulaEsfera,
     highlight: true,
-    description: "Cuerpo de bronce forjado, paso total, manija de acero.",
+    description: "Cuerpo de bronce forjado, paso total y manija de acero.",
   },
   {
     id: "gri-mono-lav",
@@ -84,7 +112,57 @@ export const PRODUCTS: Product[] = [
     unit: "pieza",
     sku: "GRI-MON-01",
     stock: 34,
+    image: monomandoLavabo,
     description: "Monomando de latón con acabado cromo y cartucho cerámico.",
+  },
+  {
+    id: "gri-regadera",
+    name: "Juego de regadera con barra deslizable",
+    brand: "Helvex",
+    category: "plomeria",
+    price: 1690,
+    unit: "juego",
+    sku: "GRI-REG-04",
+    stock: 26,
+    image: regadera,
+    description: "Regadera de mano con manguera flexible, barra y soporte cromados.",
+  },
+  {
+    id: "san-wc-dual",
+    name: "WC dos piezas con descarga dual 4.8 L",
+    brand: "Lamosa",
+    category: "plomeria",
+    price: 2790,
+    unit: "pieza",
+    sku: "SAN-WC-48",
+    stock: 19,
+    image: wcCeramico,
+    highlight: true,
+    description: "Sanitario de cerámica vitrificada, incluye asiento y herrajes.",
+  },
+  {
+    id: "fer-teflon",
+    name: 'Cinta teflón 1/2" x 10 m (paquete 10 pzas)',
+    brand: "Truper",
+    category: "ferreteria",
+    price: 89,
+    unit: "paquete",
+    sku: "FER-TEF-10",
+    stock: 300,
+    image: cintaTeflon,
+    description: "Cinta selladora PTFE de alta densidad para roscas hidráulicas.",
+  },
+  {
+    id: "fer-pegamento",
+    name: "Cemento solvente para PVC 500 ml con brocha",
+    brand: "Amanco",
+    category: "ferreteria",
+    price: 215,
+    unit: "bote",
+    sku: "FER-CEM-500",
+    stock: 140,
+    image: pegamentoPvc,
+    description: "Adhesivo de secado rápido para uniones de PVC hidráulico y sanitario.",
   },
   {
     id: "gas-manguera",
@@ -95,6 +173,7 @@ export const PRODUCTS: Product[] = [
     unit: "pieza",
     sku: "GAS-FLEX-15",
     stock: 68,
+    image: mangueraGas,
     description: "Manguera certificada NOM para instalación de gas LP.",
   },
   {
@@ -106,7 +185,20 @@ export const PRODUCTS: Product[] = [
     unit: "pieza",
     sku: "GAS-REG-02",
     stock: 41,
+    image: reguladorGas,
     description: "Regulador de dos etapas para tanque estacionario.",
+  },
+  {
+    id: "agua-medidor",
+    name: 'Medidor de agua 1/2" chorro múltiple',
+    brand: "Elster",
+    category: "agua-gas",
+    price: 1560,
+    unit: "pieza",
+    sku: "AGU-MED-13",
+    stock: 18,
+    image: medidorAgua,
+    description: "Lectura directa, cuerpo de latón, clase metrológica B.",
   },
   {
     id: "bom-presur",
@@ -117,8 +209,9 @@ export const PRODUCTS: Product[] = [
     unit: "equipo",
     sku: "BOM-PRE-05",
     stock: 12,
+    image: bombaPresurizadora,
     highlight: true,
-    description: "Presurizador automático para casa habitación hasta 3 baños.",
+    description: "Presurizador automático para casa habitación de hasta 3 baños.",
   },
   {
     id: "bom-sumergible",
@@ -129,6 +222,7 @@ export const PRODUCTS: Product[] = [
     unit: "equipo",
     sku: "BOM-SUM-10",
     stock: 7,
+    image: bombaSumergible,
     description: "Ideal para cisternas y pozos poco profundos, cuerpo inoxidable.",
   },
   {
@@ -140,6 +234,7 @@ export const PRODUCTS: Product[] = [
     unit: "equipo",
     sku: "CAL-PAS-13",
     stock: 15,
+    image: calentadorPaso,
     highlight: true,
     description: "Encendido electrónico, hasta 3 servicios simultáneos. Gas LP.",
   },
@@ -152,6 +247,7 @@ export const PRODUCTS: Product[] = [
     unit: "equipo",
     sku: "CAL-SOL-150",
     stock: 6,
+    image: calentadorSolar,
     description: "Sistema termosifónico con tanque de acero inoxidable.",
   },
   {
@@ -163,6 +259,7 @@ export const PRODUCTS: Product[] = [
     unit: "pieza",
     sku: "TIN-1100",
     stock: 22,
+    image: tinaco,
     description: "Tricapa con capa antibacterial, incluye kit de instalación.",
   },
   {
@@ -174,17 +271,19 @@ export const PRODUCTS: Product[] = [
     unit: "pieza",
     sku: "CIS-2800",
     stock: 5,
+    image: cisterna,
     description: "Cisterna reforzada para instalación subterránea.",
   },
   {
     id: "fer-taladro",
-    name: "Rotomartillo 1/2\" 750 W",
+    name: 'Rotomartillo 1/2" 750 W',
     brand: "Truper",
     category: "ferreteria",
     price: 1890,
     unit: "pieza",
     sku: "FER-ROT-12",
     stock: 28,
+    image: rotomartillo,
     description: "Velocidad variable y reversa, incluye maletín y brocas.",
   },
   {
@@ -196,6 +295,7 @@ export const PRODUCTS: Product[] = [
     unit: "juego",
     sku: "FER-LLA-12",
     stock: 40,
+    image: llavesEspanolas,
     description: "Acero al cromo vanadio, medidas milimétricas.",
   },
   {
@@ -207,6 +307,7 @@ export const PRODUCTS: Product[] = [
     unit: "rollo",
     sku: "ELE-THW-12",
     stock: 30,
+    image: cableThw,
     description: "Cobre suave 100% certificado, aislamiento 600 V.",
   },
   {
@@ -218,18 +319,8 @@ export const PRODUCTS: Product[] = [
     unit: "pieza",
     sku: "ELE-CC-06",
     stock: 26,
-    description: "Empotrable, barra de neutro y tierra incluidas.",
-  },
-  {
-    id: "agua-medidor",
-    name: 'Medidor de agua 1/2" chorro múltiple',
-    brand: "Elster",
-    category: "agua-gas",
-    price: 1560,
-    unit: "pieza",
-    sku: "AGU-MED-13",
-    stock: 18,
-    description: "Lectura directa, cuerpo de latón, clase metrológica B.",
+    image: centroCarga,
+    description: "Empotrable, con barra de neutro y tierra incluidas.",
   },
 ];
 
