@@ -1,14 +1,16 @@
-# Welcome to your Lovable project
+# Web Solutions Articulos Ferrteros
+
+Crea una pagina web mejor para la empresa Artículos Ferreteros de Puebla, puedes tomar la información del sitio:  https://gcf.mx/,  crea una propuesta mas profesional,  moderna funcional, que incorpore herramientas como whatsapp, pago en línea y compras mediante la misma plataforma
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/8de82918-91ad-46f0-86ce-1180cc1ee127).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +22,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
