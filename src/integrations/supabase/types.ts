@@ -14,6 +14,57 @@ export type Database = {
   }
   public: {
     Tables: {
+      catalogo_productos: {
+        Row: {
+          activo: boolean
+          categoria: string
+          created_at: string
+          descripcion: string
+          destacado: boolean
+          existencia: number
+          id: string
+          imagen_key: string | null
+          marca: string
+          nombre: string
+          precio: number
+          sku: string
+          unidad: string
+          updated_at: string
+        }
+        Insert: {
+          activo?: boolean
+          categoria?: string
+          created_at?: string
+          descripcion?: string
+          destacado?: boolean
+          existencia?: number
+          id?: string
+          imagen_key?: string | null
+          marca?: string
+          nombre: string
+          precio?: number
+          sku: string
+          unidad?: string
+          updated_at?: string
+        }
+        Update: {
+          activo?: boolean
+          categoria?: string
+          created_at?: string
+          descripcion?: string
+          destacado?: boolean
+          existencia?: number
+          id?: string
+          imagen_key?: string | null
+          marca?: string
+          nombre?: string
+          precio?: number
+          sku?: string
+          unidad?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       solicitudes: {
         Row: {
           created_at: string
@@ -85,6 +136,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_first_admin: { Args: never; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
