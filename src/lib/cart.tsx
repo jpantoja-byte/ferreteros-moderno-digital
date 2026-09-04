@@ -7,7 +7,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { PRODUCTS, type Product } from "./catalog";
+import { type Product } from "./catalog";
+import { useCatalog } from "./use-catalog";
 
 export type CartLine = { id: string; qty: number };
 
@@ -30,6 +31,7 @@ const CartContext = createContext<CartContextValue | null>(null);
 const STORAGE_KEY = "afp-cart-v1";
 
 export function CartProvider({ children }: { children: ReactNode }) {
+  const { products } = useCatalog();
   const [lines, setLines] = useState<CartLine[]>([]);
   const [open, setOpen] = useState(false);
 
@@ -73,7 +75,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const value = useMemo<CartContextValue>(() => {
     const items = lines
       .map((l) => {
-        const product = PRODUCTS.find((p) => p.id === l.id);
+        const product = products.find((p) => p.id === l.id);
         return product ? { product, qty: l.qty } : null;
       })
       .filter((v): v is { product: Product; qty: number } => v !== null);
@@ -95,7 +97,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       open,
       setOpen,
     };
-  }, [lines, add, setQty, remove, clear, open]);
+  }, [lines, products, add, setQty, remove, clear, open]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

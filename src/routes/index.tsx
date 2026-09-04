@@ -12,7 +12,8 @@ import heroImg from "@/assets/hero-ferreteria.jpg";
 import entregaImg from "@/assets/entrega.jpg";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/site/ProductCard";
-import { CATEGORIES, PRODUCTS, waLink } from "@/lib/catalog";
+import { CATEGORIES, waLink } from "@/lib/catalog";
+import { useCatalog } from "@/lib/use-catalog";
 import { getAnniversaryYears } from "@/lib/company";
 
 export const Route = createFileRoute("/")({
@@ -43,7 +44,8 @@ const BENEFITS = [
 ];
 
 function Index() {
-  const destacados = PRODUCTS.filter((p) => p.highlight);
+  const { products } = useCatalog();
+  const destacados = products.filter((p) => p.highlight).slice(0, 4);
   const years = getAnniversaryYears();
 
   return (

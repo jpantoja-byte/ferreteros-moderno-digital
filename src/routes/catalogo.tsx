@@ -4,7 +4,8 @@ import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/site/ProductCard";
-import { CATEGORIES, PRODUCTS } from "@/lib/catalog";
+import { CATEGORIES } from "@/lib/catalog";
+import { useCatalog } from "@/lib/use-catalog";
 
 type CatalogSearch = { cat?: string | undefined; q?: string | undefined };
 
@@ -41,11 +42,12 @@ const ORDERS = [
 function Catalogo() {
   const { cat, q } = Route.useSearch();
   const navigate = useNavigate({ from: "/catalogo" });
+  const { products, fromExcel } = useCatalog();
   const [order, setOrder] = useState<(typeof ORDERS)[number]["value"]>("relevancia");
 
   const results = useMemo(() => {
     const term = (q ?? "").trim().toLowerCase();
-    let list = PRODUCTS.filter((p) => {
+    let list = products.filter((p) => {
       const matchCat = !cat || p.category === cat;
       const matchTerm =
         !term ||
@@ -55,7 +57,7 @@ function Catalogo() {
     if (order === "precio-asc") list = [...list].sort((a, b) => a.price - b.price);
     if (order === "precio-desc") list = [...list].sort((a, b) => b.price - a.price);
     return list;
-  }, [cat, q, order]);
+  }, [cat, q, order, products]);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12">
@@ -113,6 +115,7 @@ function Catalogo() {
       </div>
 
       <p className="mt-8 text-sm text-muted-foreground">
+        {fromExcel ? "Precios y existencias sincronizados desde nuestra lista de Excel. " : ""}
         {results.length} producto{results.length === 1 ? "" : "s"}
       </p>
 
