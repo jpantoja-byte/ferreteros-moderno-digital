@@ -337,3 +337,74 @@ export function formatMXN(value: number) {
     maximumFractionDigits: 2,
   }).format(value);
 }
+
+/* ---------------------------------------------------------------------------
+ * Catálogo vinculado a Excel
+ * Los precios y existencias reales viven en la tabla `catalogo_productos`,
+ * que se alimenta importando un archivo de Excel desde /admin/catalogo.
+ * Si la tabla está vacía se usa el catálogo de referencia de arriba.
+ * ------------------------------------------------------------------------- */
+
+export const IMAGE_BY_SKU: Record<string, string> = Object.fromEntries(
+  PRODUCTS.map((p) => [p.sku.toUpperCase(), p.image]),
+);
+
+export const FALLBACK_IMAGE = tuboPvc;
+
+export type CatalogoRow = {
+  sku: string;
+  nombre: string;
+  marca: string;
+  categoria: string;
+  precio: number;
+  unidad: string;
+  existencia: number;
+  descripcion: string;
+  imagen_key: string | null;
+  destacado: boolean;
+};
+
+/** Encabezados esperados en el archivo de Excel (fila 1). */
+export const EXCEL_COLUMNS = [
+  "sku",
+  "nombre",
+  "marca",
+  "categoria",
+  "precio",
+  "unidad",
+  "existencia",
+  "descripcion",
+  "destacado",
+] as const;
+
+export function imageForSku(sku: string, imagenKey?: string | null) {
+  const bySku = IMAGE_BY_SKU[sku.toUpperCase()];
+  if (bySku) return bySku;
+  if (imagenKey) {
+    const byKey = IMAGE_BY_SKU[imagenKey.toUpperCase()];
+    if (byKey) return byKey;
+  }
+  return FALLBACK_IMAGE;
+}
+
+export function rowToProduct(row: CatalogoRow): Product {
+  return {
+    id: row.sku,
+    name: row.nombre,
+    brand: row.marca || "Genérico",
+    category: row.categoria || "ferreteria",
+    price: Number(row.precio) || 0,
+    unit: row.unidad || "pieza",
+    sku: row.sku,
+    stock: Number(row.existencia) || 0,
+    image: imageForSku(row.sku, row.imagen_key),
+    highlight: Boolean(row.destacado),
+    description: row.descripcion || "",
+  };
+}
+
+/** Productos importados desde Excel; si no hay, el catálogo de referencia. */
+export function mergeCatalog(rows: CatalogoRow[] | null | undefined): Product[] {
+  if (!rows || rows.length === 0) return PRODUCTS;
+  return rows.map(rowToProduct);
+}
