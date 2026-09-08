@@ -30,47 +30,14 @@ function Contacto() {
       <h1 className="mt-2 text-5xl font-bold uppercase">Contacto</h1>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_1fr]">
-        <form
-          className="rounded-lg border bg-card p-6 shadow-card"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setEnviado(true);
-            toast.success("Mensaje enviado", {
-              description: "Un asesor te responderá en horario hábil.",
-            });
-          }}
-        >
-          <h2 className="text-2xl font-bold uppercase">Envíanos un mensaje</h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <Label htmlFor="c-nombre">Nombre</Label>
-              <Input id="c-nombre" required />
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="c-tel">Teléfono</Label>
-              <Input id="c-tel" type="tel" required />
-            </div>
-            <div className="space-y-1.5 sm:col-span-2">
-              <Label htmlFor="c-email">Correo</Label>
-              <Input id="c-email" type="email" required />
-            </div>
-            <div className="space-y-1.5 sm:col-span-2">
-              <Label htmlFor="c-msg">¿Qué necesitas cotizar?</Label>
-              <Textarea id="c-msg" rows={5} required placeholder="Describe tu lista de material" />
-            </div>
-          </div>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Button type="submit">Enviar mensaje</Button>
-            <Button asChild variant="outline">
-              <a href={waLink("Hola, quiero contactar a un asesor.")} target="_blank" rel="noreferrer">
-                Prefiero WhatsApp
-              </a>
-            </Button>
-          </div>
-          {enviado && (
-            <p className="mt-4 text-sm text-success">Se ha enviado correctamente su mensaje.</p>
-          )}
-        </form>
+        <div className="space-y-4">
+          <OrderRequestForm tipo="cotizacion" />
+          <Button asChild variant="outline">
+            <a href={waLink("Hola, quiero contactar a un asesor.")} target="_blank" rel="noreferrer">
+              Prefiero WhatsApp
+            </a>
+          </Button>
+        </div>
 
         <div className="space-y-6">
           {[
