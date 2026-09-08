@@ -56,7 +56,12 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs opacity-70 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Artículos Ferreteros de Puebla S.A. de C.V.</p>
-          <p>Pagos seguros con tarjeta de crédito, débito y 6 MSI participantes.</p>
+          <p className="flex items-center gap-3">
+            <span>Pagos seguros con tarjeta de crédito, débito y 6 MSI participantes.</span>
+            <Link to="/admin/pedidos" className="opacity-60 hover:text-primary hover:opacity-100">
+              Acceso interno
+            </Link>
+          </p>
         </div>
       </div>
     </footer>
