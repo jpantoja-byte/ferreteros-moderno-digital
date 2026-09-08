@@ -55,9 +55,9 @@ function AdminPedidos() {
 
   const update = useMutation({
     mutationFn: async (vars: { id: string; estado?: string; notas?: string }) => {
-      const patch: Record<string, string> = {};
-      if (vars.estado !== undefined) patch["estado"] = vars.estado;
-      if (vars.notas !== undefined) patch["notas"] = vars.notas;
+      const patch: { estado?: string; notas?: string } = {};
+      if (vars.estado !== undefined) patch.estado = vars.estado;
+      if (vars.notas !== undefined) patch.notas = vars.notas;
       const { error } = await supabase.from("solicitudes").update(patch).eq("id", vars.id);
       if (error) throw error;
     },
