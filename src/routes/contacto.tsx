@@ -24,8 +24,6 @@ export const Route = createFileRoute("/contacto")({
 });
 
 function Contacto() {
-  const [enviado, setEnviado] = useState(false);
-
   return (
     <div className="mx-auto max-w-7xl px-4 py-12">
       <p className="eyebrow text-primary">Estamos para servirte</p>
