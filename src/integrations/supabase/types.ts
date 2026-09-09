@@ -14,6 +14,24 @@ export type Database = {
   }
   public: {
     Tables: {
+      admins_autorizados: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+        }
+        Relationships: []
+      }
       catalogo_productos: {
         Row: {
           activo: boolean
