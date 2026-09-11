@@ -166,7 +166,7 @@ function Index() {
         <div className="grid items-center gap-10 rounded-xl border bg-card p-6 shadow-card md:grid-cols-2 md:p-10">
           <img
             src={entregaImg}
-            alt="Camión cargado con tubería lista para entrega"
+            alt="Camioneta Nissan NP300 de Artículos Ferreteros de Puebla cargada con tubería"
             width={1200}
             height={800}
             loading="lazy"
