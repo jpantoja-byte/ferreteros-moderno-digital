@@ -28,6 +28,8 @@ export const Route = createFileRoute("/catalogo")({
         property: "og:description",
         content: "Más de 18 productos de plomería, gas y ferretería con compra y pago en línea.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Catalogo,

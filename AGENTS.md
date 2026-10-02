@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Public legal notices live in dedicated routes linked from the site footer and relevant data-entry forms, so customers can review terms before sharing personal data.

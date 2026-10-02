@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { getAnniversaryYears } from "@/lib/company";
 import heroImg from "@/assets/hero-ferreteria.jpg";
+import founderImg from "@/assets/alejandro-castell-romero.png";
 
 export const Route = createFileRoute("/nosotros")({
   head: () => ({
@@ -17,6 +18,8 @@ export const Route = createFileRoute("/nosotros")({
         property: "og:description",
         content: "Empresa poblana de tradición en materiales para hidráulica, gas y ferretería.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Nosotros,
@@ -76,31 +79,48 @@ function Nosotros() {
           ))}
         </div>
 
-        <div className="mt-16 rounded-xl border bg-card p-8 shadow-card md:p-10">
-          <p className="eyebrow text-primary">Nuestro fundador</p>
-          <h2 className="mt-2 text-4xl font-bold uppercase">Alejandro Castell Romero</h2>
-          <p className="mt-4 text-muted-foreground">
-            La historia de Artículos Ferreteros de Puebla comienza con la visión de Alejandro
-            Castell Romero, quien entendió antes que nadie que el plomero, el constructor y la
-            industria poblana necesitaban un proveedor que combinara existencia real, asesoría
-            técnica honesta y precios justos. Con esa convicción inició operaciones en agosto de
-            1992 con una pequeña bodega de
-            ferretería que hoy es una de las casas ferreteras especializadas más
-            reconocidas de la ciudad.
-          </p>
-          <p className="mt-4 text-muted-foreground">
-            Su liderazgo se ha distinguido por anticiparse al mercado: fue de los primeros en la
-            región en incorporar sistemas modernos de tubería para agua y gas, en profesionalizar la
-            venta a constructoras e industria y en impulsar la transformación digital de la empresa
-            hacia la venta en línea con pedidos disponibles las 24 horas.
-          </p>
-          <blockquote className="mt-6 border-l-4 border-primary pl-4 font-display text-xl uppercase leading-snug">
-            “Vender material es fácil; lo valioso es que el cliente regrese porque le cumpliste.”
-            <footer className="mt-2 font-sans text-sm normal-case tracking-normal text-muted-foreground">
-              Alejandro Castell Romero, fundador
-            </footer>
-          </blockquote>
-          <div className="mt-8 grid gap-6 sm:grid-cols-3">
+        <section className="mt-16 overflow-hidden border bg-card shadow-card">
+          <div className="grid md:grid-cols-[minmax(0,1.2fr)_minmax(280px,.8fr)]">
+            <div className="p-8 md:p-12">
+              <p className="eyebrow text-primary">Nuestro fundador</p>
+              <h2 className="mt-2 text-4xl font-bold uppercase md:text-5xl">Alejandro Castell Romero</h2>
+              <p className="mt-5 text-muted-foreground">
+                La historia de Artículos Ferreteros de Puebla comienza con la visión de Alejandro
+                Castell Romero, quien entendió antes que nadie que el plomero, el constructor y la
+                industria poblana necesitaban un proveedor que combinara existencia real, asesoría
+                técnica honesta y precios justos. Con esa convicción inició operaciones en agosto de
+                1992 con una pequeña bodega de ferretería que hoy es una de las casas ferreteras
+                especializadas más reconocidas de la ciudad.
+              </p>
+              <p className="mt-4 text-muted-foreground">
+                Su liderazgo se ha distinguido por anticiparse al mercado: fue de los primeros en la
+                región en incorporar sistemas modernos de tubería para agua y gas, en profesionalizar
+                la venta a constructoras e industria y en impulsar la transformación digital de la
+                empresa hacia la venta en línea con pedidos disponibles las 24 horas.
+              </p>
+              <blockquote className="mt-7 border-l-4 border-primary pl-5 font-display text-xl uppercase leading-snug">
+                “Vender material es fácil; lo valioso es que el cliente regrese porque le cumpliste.”
+                <footer className="mt-2 font-sans text-sm normal-case text-muted-foreground">
+                  Alejandro Castell Romero, fundador
+                </footer>
+              </blockquote>
+            </div>
+
+            <figure className="relative flex min-h-[430px] items-end justify-center overflow-hidden bg-muted px-5 pt-8 md:min-h-full">
+              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-secondary" aria-hidden="true" />
+              <img
+                src={founderImg}
+                alt="Alejandro Castell Romero, fundador de Artículos Ferreteros de Puebla"
+                width={709}
+                height={1325}
+                loading="lazy"
+                className="relative z-10 max-h-[560px] w-auto max-w-full object-contain object-bottom"
+              />
+              <figcaption className="sr-only">Retrato de Alejandro Castell Romero.</figcaption>
+            </figure>
+          </div>
+
+          <div className="grid gap-6 border-t bg-background p-8 sm:grid-cols-3 md:px-12">
             {[
               ["Visión de largo plazo", "Construyó una empresa pensada para trascender generaciones."],
               ["Cercanía con el cliente", "Relaciones de confianza de décadas con plomeros y constructoras."],
@@ -112,7 +132,7 @@ function Nosotros() {
               </div>
             ))}
           </div>
-        </div>
+        </section>
 
         <div className="mt-16">
           <h2 className="text-4xl font-bold uppercase">Línea del tiempo</h2>

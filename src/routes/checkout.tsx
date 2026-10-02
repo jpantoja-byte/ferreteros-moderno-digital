@@ -23,6 +23,8 @@ export const Route = createFileRoute("/checkout")({
         property: "og:description",
         content: "Checkout seguro con entrega sin costo en la zona metropolitana de Puebla.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Checkout,
@@ -250,6 +252,13 @@ function Checkout() {
           </Button>
           <p className="mt-3 text-center text-xs text-muted-foreground">
             ¿Prefieres asesoría? Escríbenos por WhatsApp y completamos tu pedido contigo.
+          </p>
+          <p className="mt-2 text-center text-xs leading-5 text-muted-foreground">
+            Al continuar aceptas nuestro{" "}
+            <Link to="/privacidad" className="font-medium text-primary underline underline-offset-2">
+              aviso de privacidad
+            </Link>
+            .
           </p>
         </aside>
       </form>

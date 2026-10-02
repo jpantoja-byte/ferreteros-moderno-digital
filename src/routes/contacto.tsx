@@ -18,6 +18,8 @@ export const Route = createFileRoute("/contacto")({
         property: "og:description",
         content: "Cotizaciones y asesoría técnica para hidráulica, gas y ferretería en Puebla.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Contacto,

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Loader2, Send } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -166,6 +167,14 @@ export function OrderRequestForm({ tipo = "pedido" }: { tipo?: "pedido" | "cotiz
           </a>
         </Button>
       </div>
+
+      <p className="mt-4 text-xs leading-5 text-muted-foreground">
+        Al enviar aceptas que tratemos tus datos para atender esta solicitud, conforme a nuestro{" "}
+        <Link to="/privacidad" className="font-medium text-primary underline underline-offset-2">
+          aviso de privacidad
+        </Link>
+        .
+      </p>
 
       {folio && (
         <p className="mt-4 text-sm text-success">
