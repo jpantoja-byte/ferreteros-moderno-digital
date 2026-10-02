@@ -21,6 +21,10 @@ export const Route = createFileRoute("/_authenticated/admin/pedidos")({
     meta: [
       { title: "Solicitudes de pedido | Panel interno" },
       { name: "description", content: "Panel interno de solicitudes de pedido y cotización." },
+      { property: "og:title", content: "Solicitudes de pedido | Panel interno" },
+      { property: "og:description", content: "Administración interna de pedidos y cotizaciones." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AdminPedidos,

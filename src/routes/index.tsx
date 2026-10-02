@@ -31,6 +31,8 @@ export const Route = createFileRoute("/")({
         content:
           `Celebramos ${getAnniversaryYears()} años surtiendo obra e industria en Puebla. Compra en línea con pago seguro y entrega sin cargo.`,
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,

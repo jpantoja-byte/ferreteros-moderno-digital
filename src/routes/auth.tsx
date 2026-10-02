@@ -18,6 +18,8 @@ export const Route = createFileRoute("/auth")({
       },
       { property: "og:title", content: "Acceso administrativo | Artículos Ferreteros de Puebla" },
       { property: "og:description", content: "Panel interno de solicitudes y catálogo." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AuthPage,
