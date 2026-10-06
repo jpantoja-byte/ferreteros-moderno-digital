@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { getAnniversaryYears } from "@/lib/company";
 import heroImg from "@/assets/hero-ferreteria.jpg";
-import founderImg from "@/assets/alejandro-castell-romero.png";
+import founderImg from "@/assets/alejandro-castell-romero-ferreteria.jpg";
 
 export const Route = createFileRoute("/nosotros")({
   head: () => ({
@@ -106,15 +106,14 @@ function Nosotros() {
               </blockquote>
             </div>
 
-            <figure className="relative flex min-h-[430px] items-end justify-center overflow-hidden bg-muted px-5 pt-8 md:min-h-full">
-              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-secondary" aria-hidden="true" />
+            <figure className="flex items-center justify-center overflow-hidden bg-muted">
               <img
                 src={founderImg}
-                alt="Alejandro Castell Romero, fundador de Artículos Ferreteros de Puebla"
-                width={709}
-                height={1325}
+                alt="Alejandro Castell Romero sentado en una ferretería con tubería y conexiones al fondo"
+                width={768}
+                height={1376}
                 loading="lazy"
-                className="relative z-10 max-h-[560px] w-auto max-w-full object-contain object-bottom"
+                className="h-auto w-full object-contain"
               />
               <figcaption className="sr-only">Retrato de Alejandro Castell Romero.</figcaption>
             </figure>
