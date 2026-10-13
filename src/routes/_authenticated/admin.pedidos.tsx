@@ -93,6 +93,9 @@ function AdminPedidos() {
               <Upload className="size-4" /> Importar catálogo
             </Link>
           </Button>
+          <Button asChild variant="outline" size="sm">
+            <Link to="/admin/usuarios">Usuarios</Link>
+          </Button>
           <Button
             variant="secondary"
             size="sm"
