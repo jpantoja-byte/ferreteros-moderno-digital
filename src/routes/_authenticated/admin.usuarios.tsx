@@ -56,9 +56,15 @@ function AdminUsuarios() {
     e.preventDefault();
     const form = e.currentTarget;
     const password = String(new FormData(form).get("nueva") ?? "");
-    if (password.length < 8) return toast.error("Mínimo 8 caracteres");
+    if (password.length < 8) {
+      toast.error("Mínimo 8 caracteres");
+      return;
+    }
     const { error } = await supabase.auth.updateUser({ password });
-    if (error) return toast.error("No se pudo cambiar", { description: error.message });
+    if (error) {
+      toast.error("No se pudo cambiar", { description: error.message });
+      return;
+    }
     toast.success("Tu contraseña se actualizó");
     form.reset();
   }
