@@ -41,6 +41,9 @@ type ProductoLinea = {
   importe?: number;
 };
 
+type Factura = { rfc?: string; razon_social?: string; regimen?: string; cp_fiscal?: string; uso_cfdi?: string; email_factura?: string; envio?: string; capturado_en?: string };
+type Entrega = { tipo?: string; calle?: string; colonia?: string; cp?: string };
+
 function AdminPedidos() {
   const qc = useQueryClient();
   const [filtro, setFiltro] = useState<string>("todas");
@@ -58,8 +61,9 @@ function AdminPedidos() {
   });
 
   const update = useMutation({
-    mutationFn: async (vars: { id: string; estado?: string; notas?: string }) => {
-      const patch: { estado?: string; notas?: string } = {};
+    mutationFn: async (vars: { id: string; estado?: string; notas?: string; factura_estado?: string }) => {
+      const patch: { estado?: string; notas?: string; factura_estado?: string } = {};
+      if (vars.factura_estado !== undefined) patch.factura_estado = vars.factura_estado;
       if (vars.estado !== undefined) patch.estado = vars.estado;
       if (vars.notas !== undefined) patch.notas = vars.notas;
       const { error } = await supabase.from("solicitudes").update(patch).eq("id", vars.id);
@@ -196,6 +200,49 @@ function AdminPedidos() {
                   <p className="mt-1 font-semibold">Total aprox: {formatMXN(totalLista)}</p>
                 </div>
               )}
+
+              {(() => {
+                const f = s.facturacion as unknown as Factura | null;
+                const en = s.entrega as unknown as Entrega | null;
+                return (
+                  <>
+                    {en && (
+                      <p className="mt-3 text-sm text-muted-foreground">
+                        <strong>Entrega:</strong>{" "}
+                        {en.tipo === "domicilio" ? `A domicilio · ${en.calle}, ${en.colonia}, C.P. ${en.cp}` : "Recoger en sucursal"}
+                      </p>
+                    )}
+                    {f && (
+                      <div className="mt-3 rounded-md border border-primary/40 bg-primary/5 p-3 text-sm">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <p className="font-semibold uppercase">
+                            Factura solicitada · {f.envio === "fisica" ? "IMPRESA con el pedido + correo" : "Solo por correo"}
+                          </p>
+                          <Select value={s.factura_estado} onValueChange={(v) => update.mutate({ id: s.id, factura_estado: v })}>
+                            <SelectTrigger className="h-8 w-40"><SelectValue /></SelectTrigger>
+                            <SelectContent>
+                              {["pendiente", "emitida", "enviada"].map((v) => (
+                                <SelectItem key={v} value={v}>{v}</SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <dl className="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-2">
+                          <div><dt className="inline font-medium">RFC: </dt><dd className="inline">{f.rfc}</dd></div>
+                          <div><dt className="inline font-medium">C.P. fiscal: </dt><dd className="inline">{f.cp_fiscal}</dd></div>
+                          <div className="sm:col-span-2"><dt className="inline font-medium">Razón social: </dt><dd className="inline">{f.razon_social}</dd></div>
+                          <div><dt className="inline font-medium">Régimen: </dt><dd className="inline">{f.regimen}</dd></div>
+                          <div><dt className="inline font-medium">Uso CFDI: </dt><dd className="inline">{f.uso_cfdi}</dd></div>
+                          <div className="sm:col-span-2"><dt className="inline font-medium">Correo: </dt><dd className="inline">{f.email_factura}</dd></div>
+                        </dl>
+                        <p className="mt-2 text-xs text-muted-foreground">
+                          Datos capturados por el cliente el {new Date(f.capturado_en ?? s.created_at).toLocaleString("es-MX")} · registro sin modificaciones (evidencia).
+                        </p>
+                      </div>
+                    )}
+                  </>
+                );
+              })()}
 
               <div className="mt-3">
                 <Textarea

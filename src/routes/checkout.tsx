@@ -8,6 +8,9 @@ import { Separator } from "@/components/ui/separator";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { formatMXN, waLink } from "@/lib/catalog";
 import { useCart } from "@/lib/cart";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { BillingSection } from "@/components/site/BillingSection";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -36,6 +39,8 @@ function Checkout() {
   const [pago, setPago] = useState("tarjeta");
   const [procesando, setProcesando] = useState(false);
   const [orden, setOrden] = useState<string | null>(null);
+  const [requiereFactura, setRequiereFactura] = useState(false);
+  const [envioFactura, setEnvioFactura] = useState("correo");
 
   if (orden) {
     return (
@@ -73,43 +78,86 @@ function Checkout() {
   }
 
   const envio = entrega === "domicilio" ? 0 : 0;
+  const envioFacturaEfectivo = entrega === "domicilio" ? envioFactura : "correo";
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const g = (k: string) => String(fd.get(k) ?? "").trim();
+    setProcesando(true);
+    const facturacion = requiereFactura
+      ? {
+          rfc: g("rfc").toUpperCase(),
+          razon_social: g("razon_social"),
+          regimen: g("regimen"),
+          cp_fiscal: g("cp_fiscal"),
+          uso_cfdi: g("uso_cfdi"),
+          email_factura: g("email_factura"),
+          envio: envioFacturaEfectivo,
+          capturado_en: new Date().toISOString(),
+        }
+      : null;
+    const productos = items.map((i) => ({
+      sku: i.product.sku,
+      nombre: i.product.name,
+      cantidad: i.qty,
+      unidad: i.product.unit,
+      precio: i.product.price,
+      importe: i.product.price * i.qty,
+    }));
+    const { data, error } = await supabase
+      .from("solicitudes")
+      .insert({
+        nombre: g("nombre").slice(0, 150),
+        telefono: g("tel").slice(0, 40),
+        email: g("email").slice(0, 255),
+        empresa: g("empresa") || null,
+        tipo: "pedido",
+        mensaje: `Pedido en línea · entrega: ${entrega} · pago: ${pago} · total ${formatMXN(total)}`,
+        productos,
+        estado: "nueva",
+        facturacion,
+        entrega:
+          entrega === "domicilio"
+            ? { tipo: "domicilio", calle: g("calle"), colonia: g("colonia"), cp: g("cp") }
+            : { tipo: "sucursal" },
+      })
+      .select("id")
+      .single();
+    setProcesando(false);
+    if (error) {
+      toast.error("No pudimos registrar tu pedido", { description: "Intenta de nuevo o escríbenos por WhatsApp." });
+      return;
+    }
+    setOrden(`AFP-${data.id.slice(0, 8).toUpperCase()}`);
+    clear();
+  }
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
       <p className="eyebrow text-primary">Checkout seguro</p>
       <h1 className="mt-2 text-5xl font-bold uppercase">Finaliza tu compra</h1>
 
-      <form
-        className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_.8fr]"
-        onSubmit={(e) => {
-          e.preventDefault();
-          setProcesando(true);
-          setTimeout(() => {
-            setProcesando(false);
-            setOrden(`AFP-${Math.floor(100000 + Math.random() * 899999)}`);
-            clear();
-          }, 1400);
-        }}
-      >
+      <form className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_.8fr]" onSubmit={onSubmit}>
         <div className="space-y-8">
           <section className="rounded-lg border bg-card p-6 shadow-card">
             <h2 className="text-2xl font-bold uppercase">Datos de contacto</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="nombre">Nombre completo</Label>
-                <Input id="nombre" required placeholder="Juan Pérez" />
+                <Input id="nombre" name="nombre" required placeholder="Juan Pérez" />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="empresa">Empresa (opcional)</Label>
-                <Input id="empresa" placeholder="Constructora S.A. de C.V." />
+                <Input id="empresa" name="empresa" placeholder="Constructora S.A. de C.V." />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="email">Correo electrónico</Label>
-                <Input id="email" type="email" required placeholder="correo@empresa.com" />
+                <Input id="email" name="email" type="email" required placeholder="correo@empresa.com" />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="tel">Teléfono / WhatsApp</Label>
-                <Input id="tel" type="tel" required placeholder="222 123 4567" />
+                <Input id="tel" name="tel" type="tel" required placeholder="222 123 4567" />
               </div>
             </div>
           </section>
@@ -151,19 +199,27 @@ function Checkout() {
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5 sm:col-span-2">
                   <Label htmlFor="calle">Calle y número</Label>
-                  <Input id="calle" required placeholder="Av. Juárez 123" />
+                  <Input id="calle" name="calle" required placeholder="Av. Juárez 123" />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="colonia">Colonia</Label>
-                  <Input id="colonia" required placeholder="Centro" />
+                  <Input id="colonia" name="colonia" required placeholder="Centro" />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="cp">Código postal</Label>
-                  <Input id="cp" required inputMode="numeric" placeholder="72410" />
+                  <Input id="cp" name="cp" required inputMode="numeric" placeholder="72410" />
                 </div>
               </div>
             )}
           </section>
+
+          <BillingSection
+            requiere={requiereFactura}
+            setRequiere={setRequiereFactura}
+            envio={envioFacturaEfectivo}
+            setEnvio={setEnvioFactura}
+            entregaDomicilio={entrega === "domicilio"}
+          />
 
           <section className="rounded-lg border bg-card p-6 shadow-card">
             <h2 className="text-2xl font-bold uppercase">Pago</h2>
