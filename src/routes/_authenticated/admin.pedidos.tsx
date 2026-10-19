@@ -41,6 +41,9 @@ type ProductoLinea = {
   importe?: number;
 };
 
+type Factura = { rfc?: string; razon_social?: string; regimen?: string; cp_fiscal?: string; uso_cfdi?: string; email_factura?: string; envio?: string; capturado_en?: string };
+type Entrega = { tipo?: string; calle?: string; colonia?: string; cp?: string };
+
 function AdminPedidos() {
   const qc = useQueryClient();
   const [filtro, setFiltro] = useState<string>("todas");
@@ -199,8 +202,8 @@ function AdminPedidos() {
               )}
 
               {(() => {
-                const f = s.facturacion as Record<string, string> | null;
-                const en = s.entrega as Record<string, string> | null;
+                const f = s.facturacion as unknown as Factura | null;
+                const en = s.entrega as unknown as Entrega | null;
                 return (
                   <>
                     {en && (
