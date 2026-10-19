@@ -88,7 +88,10 @@ export type Database = {
           created_at: string
           email: string
           empresa: string | null
+          entrega: Json | null
           estado: string
+          factura_estado: string
+          facturacion: Json | null
           id: string
           mensaje: string
           nombre: string
@@ -102,7 +105,10 @@ export type Database = {
           created_at?: string
           email: string
           empresa?: string | null
+          entrega?: Json | null
           estado?: string
+          factura_estado?: string
+          facturacion?: Json | null
           id?: string
           mensaje: string
           nombre: string
@@ -116,7 +122,10 @@ export type Database = {
           created_at?: string
           email?: string
           empresa?: string | null
+          entrega?: Json | null
           estado?: string
+          factura_estado?: string
+          facturacion?: Json | null
           id?: string
           mensaje?: string
           nombre?: string
