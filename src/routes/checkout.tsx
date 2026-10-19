@@ -73,24 +73,67 @@ function Checkout() {
   }
 
   const envio = entrega === "domicilio" ? 0 : 0;
+  const envioFacturaEfectivo = entrega === "domicilio" ? envioFactura : "correo";
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const g = (k: string) => String(fd.get(k) ?? "").trim();
+    setProcesando(true);
+    const facturacion = requiereFactura
+      ? {
+          rfc: g("rfc").toUpperCase(),
+          razon_social: g("razon_social"),
+          regimen: g("regimen"),
+          cp_fiscal: g("cp_fiscal"),
+          uso_cfdi: g("uso_cfdi"),
+          email_factura: g("email_factura"),
+          envio: envioFacturaEfectivo,
+          capturado_en: new Date().toISOString(),
+        }
+      : null;
+    const productos = items.map((i) => ({
+      sku: i.product.sku,
+      nombre: i.product.name,
+      cantidad: i.qty,
+      unidad: i.product.unit,
+      precio: i.product.price,
+      importe: i.product.price * i.qty,
+    }));
+    const { data, error } = await supabase
+      .from("solicitudes")
+      .insert({
+        nombre: g("nombre").slice(0, 150),
+        telefono: g("tel").slice(0, 40),
+        email: g("email").slice(0, 255),
+        empresa: g("empresa") || null,
+        tipo: "pedido",
+        mensaje: `Pedido en línea · entrega: ${entrega} · pago: ${pago} · total ${formatMXN(total)}`,
+        productos,
+        estado: "nueva",
+        facturacion,
+        entrega:
+          entrega === "domicilio"
+            ? { tipo: "domicilio", calle: g("calle"), colonia: g("colonia"), cp: g("cp") }
+            : { tipo: "sucursal" },
+      })
+      .select("id")
+      .single();
+    setProcesando(false);
+    if (error) {
+      toast.error("No pudimos registrar tu pedido", { description: "Intenta de nuevo o escríbenos por WhatsApp." });
+      return;
+    }
+    setOrden(`AFP-${data.id.slice(0, 8).toUpperCase()}`);
+    clear();
+  }
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
       <p className="eyebrow text-primary">Checkout seguro</p>
       <h1 className="mt-2 text-5xl font-bold uppercase">Finaliza tu compra</h1>
 
-      <form
-        className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_.8fr]"
-        onSubmit={(e) => {
-          e.preventDefault();
-          setProcesando(true);
-          setTimeout(() => {
-            setProcesando(false);
-            setOrden(`AFP-${Math.floor(100000 + Math.random() * 899999)}`);
-            clear();
-          }, 1400);
-        }}
-      >
+      <form className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_.8fr]" onSubmit={onSubmit}>
         <div className="space-y-8">
           <section className="rounded-lg border bg-card p-6 shadow-card">
             <h2 className="text-2xl font-bold uppercase">Datos de contacto</h2>
