@@ -8,6 +8,9 @@ import { Separator } from "@/components/ui/separator";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { formatMXN, waLink } from "@/lib/catalog";
 import { useCart } from "@/lib/cart";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { BillingSection } from "@/components/site/BillingSection";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -36,6 +39,8 @@ function Checkout() {
   const [pago, setPago] = useState("tarjeta");
   const [procesando, setProcesando] = useState(false);
   const [orden, setOrden] = useState<string | null>(null);
+  const [requiereFactura, setRequiereFactura] = useState(false);
+  const [envioFactura, setEnvioFactura] = useState("correo");
 
   if (orden) {
     return (
@@ -140,19 +145,19 @@ function Checkout() {
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="nombre">Nombre completo</Label>
-                <Input id="nombre" required placeholder="Juan Pérez" />
+                <Input id="nombre" name="nombre" required placeholder="Juan Pérez" />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="empresa">Empresa (opcional)</Label>
-                <Input id="empresa" placeholder="Constructora S.A. de C.V." />
+                <Input id="empresa" name="empresa" placeholder="Constructora S.A. de C.V." />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="email">Correo electrónico</Label>
-                <Input id="email" type="email" required placeholder="correo@empresa.com" />
+                <Input id="email" name="email" type="email" required placeholder="correo@empresa.com" />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="tel">Teléfono / WhatsApp</Label>
-                <Input id="tel" type="tel" required placeholder="222 123 4567" />
+                <Input id="tel" name="tel" type="tel" required placeholder="222 123 4567" />
               </div>
             </div>
           </section>
@@ -194,19 +199,27 @@ function Checkout() {
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5 sm:col-span-2">
                   <Label htmlFor="calle">Calle y número</Label>
-                  <Input id="calle" required placeholder="Av. Juárez 123" />
+                  <Input id="calle" name="calle" required placeholder="Av. Juárez 123" />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="colonia">Colonia</Label>
-                  <Input id="colonia" required placeholder="Centro" />
+                  <Input id="colonia" name="colonia" required placeholder="Centro" />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="cp">Código postal</Label>
-                  <Input id="cp" required inputMode="numeric" placeholder="72410" />
+                  <Input id="cp" name="cp" required inputMode="numeric" placeholder="72410" />
                 </div>
               </div>
             )}
           </section>
+
+          <BillingSection
+            requiere={requiereFactura}
+            setRequiere={setRequiereFactura}
+            envio={envioFacturaEfectivo}
+            setEnvio={setEnvioFactura}
+            entregaDomicilio={entrega === "domicilio"}
+          />
 
           <section className="rounded-lg border bg-card p-6 shadow-card">
             <h2 className="text-2xl font-bold uppercase">Pago</h2>
