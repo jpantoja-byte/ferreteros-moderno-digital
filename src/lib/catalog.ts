@@ -1,9 +1,9 @@
-import tuboPvc from "@/assets/products/tubo-pvc.jpg";
+import tuboPvcAsset from "@/assets/products/real/tubo-pvc.jpg.asset.json";
 import tuboCpvc from "@/assets/products/tubo-cpvc.jpg";
 import codoCobre from "@/assets/products/codo-cobre.jpg";
-import valvulaEsfera from "@/assets/products/valvula-esfera.jpg";
-import monomandoLavabo from "@/assets/products/monomando-lavabo.jpg";
-import regadera from "@/assets/products/regadera.jpg";
+import valvulaEsferaAsset from "@/assets/products/real/valvula-esfera.jpg.asset.json";
+import monomandoLavaboAsset from "@/assets/products/real/monomando-lavabo.jpg.asset.json";
+import regaderaAsset from "@/assets/products/real/regadera.jpg.asset.json";
 import wcCeramico from "@/assets/products/wc-ceramico.jpg";
 import cintaTeflon from "@/assets/products/cinta-teflon.jpg";
 import pegamentoPvc from "@/assets/products/pegamento-pvc.jpg";
@@ -14,12 +14,22 @@ import bombaPresurizadora from "@/assets/products/bomba-presurizadora.jpg";
 import bombaSumergible from "@/assets/products/bomba-sumergible.jpg";
 import calentadorPaso from "@/assets/products/calentador-paso.jpg";
 import calentadorSolar from "@/assets/products/calentador-solar.jpg";
-import tinaco from "@/assets/products/tinaco.jpg";
-import cisterna from "@/assets/products/cisterna.jpg";
-import rotomartillo from "@/assets/products/rotomartillo.jpg";
+import tinacoAsset from "@/assets/products/real/tinaco.jpg.asset.json";
+import cisternaAsset from "@/assets/products/real/cisterna.jpg.asset.json";
+import rotomartilloAsset from "@/assets/products/real/rotomartillo.jpg.asset.json";
 import llavesEspanolas from "@/assets/products/llaves-espanolas.jpg";
-import cableThw from "@/assets/products/cable-thw.jpg";
-import centroCarga from "@/assets/products/centro-carga.jpg";
+import cableThwAsset from "@/assets/products/real/cable-thw.jpg.asset.json";
+import centroCargaAsset from "@/assets/products/real/centro-carga.jpg.asset.json";
+
+const tuboPvc = tuboPvcAsset.url;
+const valvulaEsfera = valvulaEsferaAsset.url;
+const monomandoLavabo = monomandoLavaboAsset.url;
+const regadera = regaderaAsset.url;
+const tinaco = tinacoAsset.url;
+const cisterna = cisternaAsset.url;
+const rotomartillo = rotomartilloAsset.url;
+const cableThw = cableThwAsset.url;
+const centroCarga = centroCargaAsset.url;
 
 export type Category = {
   slug: string;
