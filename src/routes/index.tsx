@@ -64,7 +64,7 @@ function Index() {
         <div className="absolute inset-0 bg-steel/85" />
         <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-24 md:grid-cols-[1.1fr_.9fr] md:py-32">
           <div className="text-steel-foreground">
-            <p className="eyebrow text-primary">Puebla · desde agosto de 1992</p>
+            <p className="eyebrow text-brand-highlight">Puebla · desde agosto de 1992</p>
             <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-1.5 text-sm font-semibold uppercase tracking-wider text-primary-foreground">
               Celebrando nuestro {years}° aniversario
             </p>
@@ -96,7 +96,7 @@ function Index() {
                 ["24/7", "levanta tu pedido en línea"],
               ].map(([k, v]) => (
                 <div key={v}>
-                  <dt className="font-display text-3xl font-bold text-primary">{k}</dt>
+                  <dt className="font-display text-3xl font-bold text-brand-highlight">{k}</dt>
                   <dd className="text-xs uppercase tracking-wider opacity-75">{v}</dd>
                 </div>
               ))}

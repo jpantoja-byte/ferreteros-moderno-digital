@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Public legal notices live in dedicated routes linked from the site footer and relevant data-entry forms, so customers can review terms before sharing personal data.
+- Downloaded product photographs use Lovable asset pointers and retain source references; only verified matching product families replace catalog images, without changing prices or imported catalog data.
