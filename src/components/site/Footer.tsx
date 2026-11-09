@@ -26,11 +26,11 @@ export function Footer() {
         </div>
 
         <div>
-          <p className="eyebrow text-primary">Líneas</p>
+          <p className="eyebrow text-brand-highlight">Líneas</p>
           <ul className="mt-3 space-y-1.5 text-sm opacity-85">
             {CATEGORIES.slice(0, 6).map((c) => (
               <li key={c.slug}>
-                <Link to="/catalogo" search={{ cat: c.slug }} className="hover:text-primary">
+                <Link to="/catalogo" search={{ cat: c.slug }} className="hover:text-brand-highlight">
                   {c.name}
                 </Link>
               </li>
@@ -39,7 +39,7 @@ export function Footer() {
         </div>
 
         <div>
-          <p className="eyebrow text-primary">Matriz</p>
+          <p className="eyebrow text-brand-highlight">Matriz</p>
           <address className="mt-3 space-y-1 text-sm not-italic opacity-85">
             <p>Calle 25 Sur 1710, Rivera de Santiago</p>
             <p>C.P. 72410 Puebla, Pue.</p>
@@ -58,7 +58,7 @@ export function Footer() {
           <p>© {new Date().getFullYear()} Artículos Ferreteros de Puebla S.A. de C.V.</p>
           <div className="flex flex-wrap items-center gap-3">
             <span>Pagos seguros con tarjeta de crédito, débito y 6 MSI participantes.</span>
-            <Link to="/privacidad" className="font-medium underline underline-offset-4 hover:text-primary">
+            <Link to="/privacidad" className="font-medium underline underline-offset-4 hover:text-brand-highlight">
               Aviso de privacidad
             </Link>
             <Link
