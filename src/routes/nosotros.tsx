@@ -49,7 +49,7 @@ function Nosotros() {
         />
         <div className="absolute inset-0 bg-steel/85" />
         <div className="relative mx-auto max-w-4xl px-4 py-24 text-steel-foreground">
-          <p className="eyebrow text-primary">Nuestra historia</p>
+          <p className="eyebrow text-brand-highlight">Nuestra historia</p>
           <h1 className="mt-3 text-5xl font-bold uppercase md:text-6xl">
             Una empresa poblana de tradición
           </h1>
