@@ -359,7 +359,8 @@ export const IMAGE_BY_SKU: Record<string, string> = Object.fromEntries(
   PRODUCTS.map((p) => [p.sku.toUpperCase(), p.image]),
 );
 
-export const FALLBACK_IMAGE = tuboPvc;
+// Unknown imported SKUs must not display an unrelated PVC product photograph.
+export const FALLBACK_IMAGE = "";
 
 export type CatalogoRow = {
   sku: string;

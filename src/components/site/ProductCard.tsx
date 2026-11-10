@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { ImageOff, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -11,14 +11,19 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="group flex flex-col rounded-lg border bg-card p-5 shadow-card transition-shadow hover:shadow-lift">
       <div className="mb-4 -mx-1 overflow-hidden rounded-md border bg-product-surface">
-        <img
+        {product.image ? <img
           src={product.image}
           alt={product.name}
           loading="lazy"
           width={640}
           height={480}
           className="aspect-[4/3] w-full object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]"
-        />
+        /> : (
+          <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 text-muted-foreground">
+            <ImageOff className="size-8" aria-hidden="true" />
+            <span className="text-xs">Fotografía pendiente</span>
+          </div>
+        )}
       </div>
 
       <div className="flex items-start justify-between gap-2">
