@@ -1,6 +1,6 @@
 import tuboPvcAsset from "@/assets/products/real/tubo-pvc.jpg.asset.json";
 import tuboCpvc from "@/assets/products/tubo-cpvc.jpg";
-import codoCobre from "@/assets/products/codo-cobre.jpg";
+import codoCobreAsset from "@/assets/products/real/codo-cobre.jpg.asset.json";
 import valvulaEsferaAsset from "@/assets/products/real/valvula-esfera.jpg.asset.json";
 import monomandoLavaboAsset from "@/assets/products/real/monomando-lavabo.jpg.asset.json";
 import regaderaAsset from "@/assets/products/real/regadera.jpg.asset.json";
@@ -9,10 +9,10 @@ import cintaTeflon from "@/assets/products/cinta-teflon.jpg";
 import pegamentoPvc from "@/assets/products/pegamento-pvc.jpg";
 import mangueraGas from "@/assets/products/manguera-gas.jpg";
 import reguladorGas from "@/assets/products/regulador-gas.jpg";
-import medidorAgua from "@/assets/products/medidor-agua.jpg";
-import bombaPresurizadora from "@/assets/products/bomba-presurizadora.jpg";
-import bombaSumergible from "@/assets/products/bomba-sumergible.jpg";
-import calentadorPaso from "@/assets/products/calentador-paso.jpg";
+import medidorAguaAsset from "@/assets/products/real/medidor-agua.jpg.asset.json";
+import bombaPresurizadoraAsset from "@/assets/products/real/bomba-presurizadora.jpg.asset.json";
+import bombaSumergibleAsset from "@/assets/products/real/bomba-sumergible.jpg.asset.json";
+import calentadorPasoAsset from "@/assets/products/real/calentador-paso.jpg.asset.json";
 import calentadorSolar from "@/assets/products/calentador-solar.jpg";
 import tinacoAsset from "@/assets/products/real/tinaco.jpg.asset.json";
 import cisternaAsset from "@/assets/products/real/cisterna.jpg.asset.json";
@@ -30,6 +30,11 @@ const cisterna = cisternaAsset.url;
 const rotomartillo = rotomartilloAsset.url;
 const cableThw = cableThwAsset.url;
 const centroCarga = centroCargaAsset.url;
+const codoCobre = codoCobreAsset.url;
+const medidorAgua = medidorAguaAsset.url;
+const bombaPresurizadora = bombaPresurizadoraAsset.url;
+const bombaSumergible = bombaSumergibleAsset.url;
+const calentadorPaso = calentadorPasoAsset.url;
 
 export type Category = {
   slug: string;

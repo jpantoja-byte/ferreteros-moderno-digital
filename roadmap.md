@@ -2,7 +2,8 @@
 
 - [x] Aplicar el azul corporativo del logo a los colores del sitio.
 - [x] Incorporar nueve fotografías reales de marcas y distribuidores, sin recortes de producto.
-- [ ] Completar las fotografías restantes: faltan modelos exactos de los productos del Excel; algunas fuentes bloquean las descargas.
+- [x] Lote 2 (5 fotos verificadas): codo cobre, medidor, presurizadora, sumergible, calentador de paso.
+- [ ] Faltan 8: CPVC, WC Lamosa, cinta teflón, cemento PVC, manguera gas, regulador Fiesta, calentador solar, llaves Urrea 12 pzas (no se hallaron fotos de la misma marca y modelo).
 - [x] Verificar catálogo y colores en escritorio y móvil.
 
 - [x] Eliminar el zapato sobrante del retrato y añadir un fondo realista de ferretería.
