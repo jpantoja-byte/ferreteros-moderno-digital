@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { Download, KeyRound, Loader2, Trash2, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -14,7 +13,7 @@ import {
   crearUsuario,
   eliminarUsuario,
   listarUsuarios,
-} from "@/lib/usuarios.functions";
+} from "@/lib/usuarios";
 
 export const Route = createFileRoute("/_authenticated/admin/usuarios")({
   head: () => ({
@@ -32,10 +31,10 @@ export const Route = createFileRoute("/_authenticated/admin/usuarios")({
 
 function AdminUsuarios() {
   const qc = useQueryClient();
-  const listar = useServerFn(listarUsuarios);
-  const crear = useServerFn(crearUsuario);
-  const cambiar = useServerFn(cambiarPasswordUsuario);
-  const eliminar = useServerFn(eliminarUsuario);
+  const listar = listarUsuarios;
+  const crear = crearUsuario;
+  const cambiar = cambiarPasswordUsuario;
+  const eliminar = eliminarUsuario;
   const [esAdmin, setEsAdmin] = useState(false);
 
   const { data, isLoading, error } = useQuery({
