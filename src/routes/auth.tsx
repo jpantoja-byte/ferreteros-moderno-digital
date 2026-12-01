@@ -77,6 +77,28 @@ function AuthPage() {
             Entrar
           </Button>
         </form>
+        <button
+          type="button"
+          className="mt-4 text-sm text-primary underline underline-offset-4"
+          onClick={async () => {
+            const input = document.getElementById("email") as HTMLInputElement | null;
+            const email = input?.value.trim() ?? "";
+            if (!email) {
+              toast.error("Escribe primero tu correo");
+              return;
+            }
+            const { error } = await supabase.auth.resetPasswordForEmail(email, {
+              redirectTo: `${window.location.origin}/reset-password`,
+            });
+            if (error) {
+              toast.error("No se pudo enviar", { description: error.message });
+              return;
+            }
+            toast.success("Te enviamos un correo para crear una nueva contraseña");
+          }}
+        >
+          ¿Olvidaste tu contraseña?
+        </button>
       </div>
     </div>
   );
