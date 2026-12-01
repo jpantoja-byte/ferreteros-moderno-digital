@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { KeyRound, Loader2, Trash2, UserPlus } from "lucide-react";
+import { Download, KeyRound, Loader2, Trash2, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -131,7 +131,30 @@ function AdminUsuarios() {
       </div>
 
       <div className="rounded-lg border bg-card">
-        <h2 className="border-b p-4 text-lg font-bold">Cuentas registradas</h2>
+        <div className="flex items-center justify-between border-b p-4">
+          <h2 className="text-lg font-bold">Cuentas registradas</h2>
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={!data?.length}
+            onClick={async () => {
+              const XLSX = await import("xlsx");
+              const filas = (data ?? []).map((u) => ({
+                Correo: u.email,
+                Rol: u.admin ? "Administrador" : "Usuario",
+                Creado: new Date(u.creado).toLocaleString("es-MX"),
+                "Último acceso": u.ultimoAcceso
+                  ? new Date(u.ultimoAcceso).toLocaleString("es-MX")
+                  : "nunca",
+              }));
+              const wb = XLSX.utils.book_new();
+              XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(filas), "Usuarios");
+              XLSX.writeFile(wb, "usuarios-panel-interno.xlsx");
+            }}
+          >
+            <Download className="size-4" /> Descargar Excel
+          </Button>
+        </div>
         {isLoading && <p className="p-4 text-sm text-muted-foreground">Cargando…</p>}
         {error && <p className="p-4 text-sm text-destructive">{(error as Error).message}</p>}
         <ul className="divide-y">
