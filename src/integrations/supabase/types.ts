@@ -20,6 +20,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -49,6 +50,7 @@ export type Database = {
           unidad: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           categoria?: string
@@ -96,11 +98,12 @@ export type Database = {
           mensaje: string
           nombre: string
           notas: string | null
-          productos: Json
+          productos: NonNullable<Json>
           telefono: string
           tipo: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -113,7 +116,7 @@ export type Database = {
           mensaje: string
           nombre: string
           notas?: string | null
-          productos?: Json
+          productos?: NonNullable<Json>
           telefono: string
           tipo?: string
           updated_at?: string
@@ -130,7 +133,7 @@ export type Database = {
           mensaje?: string
           nombre?: string
           notas?: string | null
-          productos?: Json
+          productos?: NonNullable<Json>
           telefono?: string
           tipo?: string
           updated_at?: string
@@ -144,6 +147,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
