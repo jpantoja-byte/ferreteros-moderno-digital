@@ -14,3 +14,4 @@
 - Static SPA build (spa + prerender in vite.config.ts) for IONOS shared hosting; public/.htaccess falls back to _shell.html. Why: client asked to host static files on IONOS.
 - Public data (catalog) is read from the browser with the Supabase client, never server functions. Why: static hosting has no server.
 - Admin users page lists accounts via RPC listar_usuarios_admin (has_role check) and sends reset emails; no account creation/deletion. Why: static hosting cannot hold privileged keys.
+- SPA shell uses maskPath "/?spa-shell" and "/" is listed in pages; router trailingSlash is "preserve". Why: maskPath "/" made the shell replace index.html, and trailing-slash redirects looped during prerender.

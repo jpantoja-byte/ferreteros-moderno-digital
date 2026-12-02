@@ -11,7 +11,10 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     server: { entry: "server" },
     // Static SPA output for shared hosting (IONOS): dist/client with _shell.html fallback.
-    spa: { enabled: true },
+    // Shell is rendered from a non-page mask path so it never collides with the real home page.
+    spa: { enabled: true, maskPath: "/?spa-shell" },
+    // Home page is prerendered explicitly to dist/client/index.html.
+    pages: [{ path: "/", prerender: { enabled: true } }],
     prerender: {
       enabled: true,
       crawlLinks: true,

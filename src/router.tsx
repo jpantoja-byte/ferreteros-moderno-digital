@@ -9,6 +9,8 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
+    // Prerender requests paths with a trailing slash; "preserve" avoids a redirect loop.
+    trailingSlash: "preserve",
     defaultPreloadStaleTime: 0,
   });
 
