@@ -11,3 +11,6 @@
 
 - Public legal notices live in dedicated routes linked from the site footer and relevant data-entry forms, so customers can review terms before sharing personal data.
 - Downloaded product photographs use Lovable asset pointers and retain source references; only verified matching product families replace catalog images, without changing prices or imported catalog data.
+- Static SPA build (spa + prerender in vite.config.ts) for IONOS shared hosting; public/.htaccess falls back to _shell.html. Why: client asked to host static files on IONOS.
+- Public data (catalog) is read from the browser with the Supabase client, never server functions. Why: static hosting has no server.
+- Only admin user management (src/lib/usuarios.functions.ts) still needs a server; it works on Lovable hosting only. Why: needs privileged keys that must never ship to the browser.

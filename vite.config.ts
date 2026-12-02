@@ -9,7 +9,14 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
     server: { entry: "server" },
+    // Static SPA output for shared hosting (IONOS): dist/client with _shell.html fallback.
+    spa: { enabled: true },
+    prerender: {
+      enabled: true,
+      crawlLinks: true,
+      // Private/admin pages are client-only; never bake them into static HTML.
+      filter: ({ path }) => !path.startsWith("/admin") && !path.startsWith("/reset-password"),
+    },
   },
 });
