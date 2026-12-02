@@ -16,7 +16,7 @@ export default defineConfig({
       enabled: true,
       crawlLinks: true,
       // Private/admin pages are client-only; never bake them into static HTML.
-      filter: ({ path }) => !path.startsWith("/admin") && !path.startsWith("/reset-password"),
+      filter: ({ path }: { path: string }) => !path.startsWith("/admin") && !path.startsWith("/reset-password"),
     },
   },
 });
