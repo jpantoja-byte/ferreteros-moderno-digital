@@ -1,20 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
-import { Download, KeyRound, Loader2, Trash2, UserPlus } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { Download, KeyRound, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
-import {
-  cambiarPasswordUsuario,
-  crearUsuario,
-  eliminarUsuario,
-  listarUsuarios,
-} from "@/lib/usuarios.functions";
 
 export const Route = createFileRoute("/_authenticated/admin/usuarios")({
   head: () => ({
@@ -31,26 +23,28 @@ export const Route = createFileRoute("/_authenticated/admin/usuarios")({
 });
 
 function AdminUsuarios() {
-  const qc = useQueryClient();
-  const listar = useServerFn(listarUsuarios);
-  const crear = useServerFn(crearUsuario);
-  const cambiar = useServerFn(cambiarPasswordUsuario);
-  const eliminar = useServerFn(eliminarUsuario);
-  const [esAdmin, setEsAdmin] = useState(false);
-
   const { data, isLoading, error } = useQuery({
     queryKey: ["usuarios"],
-    queryFn: () => listar(),
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("listar_usuarios_admin");
+      if (error) throw new Error(error.message);
+      return (data ?? []).map((u) => ({
+        id: u.id,
+        email: u.email ?? "",
+        creado: u.creado,
+        ultimoAcceso: u.ultimo_acceso,
+        admin: u.admin,
+      }));
+    },
   });
 
-  const alta = useMutation({
-    mutationFn: (v: { email: string; password: string; admin: boolean }) => crear({ data: v }),
-    onSuccess: () => {
-      toast.success("Usuario creado");
-      qc.invalidateQueries({ queryKey: ["usuarios"] });
-    },
-    onError: (e: Error) => toast.error("No se pudo crear", { description: e.message }),
-  });
+  async function enviarRestablecer(email: string) {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    if (error) toast.error("No se pudo enviar", { description: error.message });
+    else toast.success(`Correo enviado a ${email}`);
+  }
 
   async function miPassword(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -82,41 +76,14 @@ function AdminUsuarios() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        <form
-          className="space-y-4 rounded-lg border bg-card p-6"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const form = e.currentTarget;
-            const fd = new FormData(form);
-            alta.mutate(
-              {
-                email: String(fd.get("email") ?? "").trim(),
-                password: String(fd.get("password") ?? ""),
-                admin: esAdmin,
-              },
-              { onSuccess: () => form.reset() },
-            );
-          }}
-        >
-          <h2 className="flex items-center gap-2 text-lg font-bold">
-            <UserPlus className="size-5 text-primary" /> Dar de alta usuario
-          </h2>
-          <div className="space-y-1.5">
-            <Label htmlFor="email">Correo</Label>
-            <Input id="email" name="email" type="email" required />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="password">Contraseña inicial (mín. 8)</Label>
-            <Input id="password" name="password" type="text" required minLength={8} />
-          </div>
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={esAdmin} onChange={(e) => setEsAdmin(e.target.checked)} />
-            Dar permisos de administrador
-          </label>
-          <Button type="submit" disabled={alta.isPending}>
-            {alta.isPending && <Loader2 className="size-4 animate-spin" />} Crear usuario
-          </Button>
-        </form>
+        <div className="space-y-2 rounded-lg border bg-card p-6 text-sm text-muted-foreground">
+          <h2 className="text-lg font-bold text-foreground">Altas y bajas de cuentas</h2>
+          <p>
+            Por seguridad, en este sitio no se crean ni eliminan cuentas. Para que alguien recupere su
+            acceso, usa "Enviar correo" junto a su cuenta: le llegará un enlace para poner una
+            contraseña nueva.
+          </p>
+        </div>
 
         <form className="space-y-4 rounded-lg border bg-card p-6" onSubmit={miPassword}>
           <h2 className="flex items-center gap-2 text-lg font-bold">
@@ -169,40 +136,9 @@ function AdminUsuarios() {
                   {u.ultimoAcceso ? new Date(u.ultimoAcceso).toLocaleString("es-MX") : "nunca"}
                 </p>
               </div>
-              <div className="flex gap-2">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={async () => {
-                    const p = window.prompt(`Nueva contraseña para ${u.email} (mín. 8)`);
-                    if (!p) return;
-                    try {
-                      await cambiar({ data: { id: u.id, password: p } });
-                      toast.success("Contraseña actualizada");
-                    } catch (e) {
-                      toast.error("No se pudo cambiar", { description: (e as Error).message });
-                    }
-                  }}
-                >
-                  <KeyRound className="size-4" /> Contraseña
-                </Button>
-                <Button
-                  size="sm"
-                  variant="destructive"
-                  onClick={async () => {
-                    if (!window.confirm(`¿Eliminar la cuenta ${u.email}?`)) return;
-                    try {
-                      await eliminar({ data: { id: u.id } });
-                      toast.success("Usuario eliminado");
-                      qc.invalidateQueries({ queryKey: ["usuarios"] });
-                    } catch (e) {
-                      toast.error("No se pudo eliminar", { description: (e as Error).message });
-                    }
-                  }}
-                >
-                  <Trash2 className="size-4" />
-                </Button>
-              </div>
+              <Button size="sm" variant="outline" onClick={() => enviarRestablecer(u.email)}>
+                <Mail className="size-4" /> Enviar correo
+              </Button>
             </li>
           ))}
         </ul>

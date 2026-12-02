@@ -15,6 +15,13 @@
       "when": 1792440307765,
       "tag": "0001_facturacion_solicitudes",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796227156954,
+      "tag": "0002_listar_usuarios_admin",
+      "breakpoints": true
     }
   ]
 }

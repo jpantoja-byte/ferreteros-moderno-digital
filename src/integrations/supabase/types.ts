@@ -174,6 +174,16 @@ export type Database = {
         }
         Returns: boolean
       }
+      listar_usuarios_admin: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          admin: boolean
+          creado: string
+          email: string
+          id: string
+          ultimo_acceso: string
+        }[]
+      }
     }
     Enums: {
       app_role: "admin" | "user"
