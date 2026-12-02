@@ -3,6 +3,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OrderRequestForm } from "@/components/site/OrderRequestForm";
 import { waLink } from "@/lib/catalog";
+import { CONTACTO_EMPRESA, DIRECCION_COMPLETA, TELEFONO_HREF, CORREO_HREF, MAPA_HREF, HORARIO_DETALLADO, horarioResumido } from "@/lib/contacto-empresa";
 
 export const Route = createFileRoute("/contacto")({
   head: () => ({
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/contacto")({
       {
         name: "description",
         content:
-          "Escríbenos por WhatsApp, teléfono o correo. Matriz en 25 Sur 1710, Puebla. Pedidos en línea 24 h; entregas Lun–Vie 8:00–18:00 y Sáb 8:30–14:00.",
+          `Escríbenos por WhatsApp, teléfono o correo. Matriz en ${CONTACTO_EMPRESA.direccion.calle}, ${CONTACTO_EMPRESA.direccion.ciudad}. Pedidos en línea 24 h; entregas ${horarioResumido()}.`,
       },
       { property: "og:title", content: "Contacto | Artículos Ferreteros de Puebla" },
       {
@@ -45,9 +46,9 @@ function Contacto() {
           {[
             {
               nombre: "Matriz · Artículos Ferreteros de Puebla",
-              dir: "Calle 25 Sur 1710, Rivera de Santiago, C.P. 72410 Puebla, Pue.",
-              tel: "222 237 3450",
-              mail: "cotizaciones@gcf.mx",
+              dir: DIRECCION_COMPLETA,
+              tel: CONTACTO_EMPRESA.telefono,
+              mail: CONTACTO_EMPRESA.correo,
             },
           ].map((s) => (
             <div key={s.nombre} className="rounded-lg border bg-card p-6 shadow-card">
@@ -58,11 +59,11 @@ function Contacto() {
                 </li>
                 <li className="flex gap-2">
                   <Phone className="size-4 shrink-0 text-primary" />
-                  <a href={`tel:+52${s.tel.replace(/\s/g, "")}`}>{s.tel}</a>
+                  <a href={TELEFONO_HREF}>{s.tel}</a>
                 </li>
                 <li className="flex gap-2">
                   <Mail className="size-4 shrink-0 text-primary" />
-                  <a href={`mailto:${s.mail}`}>{s.mail}</a>
+                  <a href={CORREO_HREF}>{s.mail}</a>
                 </li>
               </ul>
             </div>
@@ -74,8 +75,7 @@ function Contacto() {
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
               Puedes levantar tu pedido en línea o por WhatsApp las 24 horas, todos los días. Las
-              entregas y el surtido en mostrador se realizan únicamente en horario comercial: lunes
-              a viernes de 8:00 a 18:00 h y sábado de 8:30 a 14:00 h.
+              entregas y el surtido en mostrador se realizan únicamente en horario comercial: {HORARIO_DETALLADO}.
             </p>
           </div>
 
@@ -84,7 +84,7 @@ function Contacto() {
             className="h-72 w-full rounded-lg border"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=Calle%2025%20Sur%201710%2C%20Rivera%20de%20Santiago%2C%20Puebla&output=embed"
+            src={MAPA_HREF}
           />
         </div>
       </div>

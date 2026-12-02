@@ -15,3 +15,4 @@
 - Public data (catalog) is read from the browser with the Supabase client, never server functions. Why: static hosting has no server.
 - Admin users page lists accounts via RPC listar_usuarios_admin (has_role check) and sends reset emails; no account creation/deletion. Why: static hosting cannot hold privileged keys.
 - SPA shell uses maskPath "/?spa-shell" and "/" is listed in pages; router trailingSlash is "preserve". Why: maskPath "/" made the shell replace index.html, and trailing-slash redirects looped during prerender.
+- Keep contact details and business hours in src/lib/contacto-empresa.ts and derive page text, contact links and map location from it. Why: one edit must update all public contact references without duplicate values.

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useCart } from "@/lib/cart";
 import { waLink } from "@/lib/catalog";
+import { CONTACTO_EMPRESA, TELEFONO_HREF, CORREO_HREF, horarioResumido } from "@/lib/contacto-empresa";
 import logo from "@/assets/logo-gcf.png";
 
 const NAV = [
@@ -21,15 +22,14 @@ export function Header() {
       <div className="surface-steel hidden text-xs md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2">
           <p>
-            Pedidos en línea las 24 horas · Entregas en horario comercial: Lun–Vie 8:00–18:00, Sáb
-            8:30–14:00
+            Pedidos en línea las 24 horas · Entregas en horario comercial: {horarioResumido(", ")}
           </p>
           <div className="flex items-center gap-4">
-            <a className="hover:text-primary" href="tel:+522222373450">
-              Tel. 222 237 3450
+            <a className="hover:text-primary" href={TELEFONO_HREF}>
+              Tel. {CONTACTO_EMPRESA.telefono}
             </a>
-            <a className="hover:text-primary" href="mailto:cotizaciones@gcf.mx">
-              cotizaciones@gcf.mx
+            <a className="hover:text-primary" href={CORREO_HREF}>
+              {CONTACTO_EMPRESA.correo}
             </a>
           </div>
         </div>

@@ -20,6 +20,7 @@ import rotomartilloAsset from "@/assets/products/real/rotomartillo.jpg.asset.jso
 import llavesEspanolas from "@/assets/products/llaves-espanolas.jpg";
 import cableThwAsset from "@/assets/products/real/cable-thw.jpg.asset.json";
 import centroCargaAsset from "@/assets/products/real/centro-carga.jpg.asset.json";
+import { CONTACTO_EMPRESA } from "@/lib/contacto-empresa";
 
 const tuboPvc = tuboPvcAsset.url;
 const valvulaEsfera = valvulaEsferaAsset.url;
@@ -339,7 +340,7 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
-export const WHATSAPP_NUMBER = "5212222170653";
+export const WHATSAPP_NUMBER = CONTACTO_EMPRESA.whatsapp;
 
 export function waLink(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

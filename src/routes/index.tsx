@@ -15,6 +15,7 @@ import { ProductCard } from "@/components/site/ProductCard";
 import { CATEGORIES, waLink } from "@/lib/catalog";
 import { useCatalog } from "@/lib/use-catalog";
 import { getAnniversaryYears } from "@/lib/company";
+import { horarioResumido } from "@/lib/contacto-empresa";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -39,7 +40,7 @@ export const Route = createFileRoute("/")({
 });
 
 const BENEFITS = [
-  { icon: Truck, title: "Pedidos 24/7, entrega en horario comercial", text: "Compra en línea a cualquier hora; entregamos sin cargo en la zona metropolitana Lun–Vie 8:00–18:00 y Sáb 8:30–14:00." },
+  { icon: Truck, title: "Pedidos 24/7, entrega en horario comercial", text: `Compra en línea a cualquier hora; entregamos sin cargo en la zona metropolitana ${horarioResumido()}.` },
   { icon: CreditCard, title: "Pago en línea seguro", text: "Tarjeta de crédito, débito y 6 meses sin intereses con bancos participantes." },
   { icon: BadgeCheck, title: "Marcas certificadas", text: "Rotoplas, Helvex, Urrea, Truper, Nacobre, Calorex y más, con garantía." },
   { icon: Wrench, title: "Asesoría técnica", text: "Personal especializado en hidráulica, gas y bombeo para tu proyecto." },

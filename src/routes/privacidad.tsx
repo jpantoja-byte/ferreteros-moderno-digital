@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Mail, MapPin, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CONTACTO_EMPRESA, CORREO_HREF, DIRECCION_LEGAL, LOCALIDAD_LEGAL } from "@/lib/contacto-empresa";
 
 export const Route = createFileRoute("/privacidad")({
   head: () => ({
@@ -59,8 +60,8 @@ const sections = [
         <p className="font-semibold text-foreground">Finalidades secundarias:</p>
         <p>
           Con tu consentimiento podremos enviarte promociones, novedades o encuestas de servicio.
-          Puedes negarte o dejar de recibirlas en cualquier momento escribiendo a
-          cotizaciones@gcf.mx; esta decisión no afectará tus compras ni solicitudes.
+          Puedes negarte o dejar de recibirlas en cualquier momento escribiendo a{" "}
+          {CONTACTO_EMPRESA.correo}; esta decisión no afectará tus compras ni solicitudes.
         </p>
       </>
     ),
@@ -83,7 +84,7 @@ const sections = [
       <>
         <p>
           Puedes solicitar el Acceso, Rectificación, Cancelación u Oposición al tratamiento de tus
-          datos. Envía tu solicitud a cotizaciones@gcf.mx e incluye: nombre del titular, medio para
+          datos. Envía tu solicitud a {CONTACTO_EMPRESA.correo} e incluye: nombre del titular, medio para
           recibir respuesta, documento que acredite tu identidad o representación, descripción
           clara de los datos y del derecho que deseas ejercer, y cualquier elemento que facilite su
           localización.
@@ -163,18 +164,17 @@ function Privacidad() {
           <h2 className="mt-2 text-3xl font-bold uppercase">Quién trata tus datos</h2>
           <p className="mt-4 max-w-3xl text-muted-foreground">
             Artículos Ferreteros de Puebla S.A. de C.V. es responsable del tratamiento de tus datos
-            personales, con domicilio en Calle 25 Sur 1710, Rivera de Santiago, C.P. 72410, Puebla,
-            Puebla, México.
+            personales, con domicilio en {DIRECCION_LEGAL}.
           </p>
           <div className="mt-5 flex flex-col gap-2 text-sm sm:flex-row sm:gap-6">
             <span className="inline-flex items-center gap-2">
               <Mail className="size-4 text-primary" aria-hidden="true" />
-              <a className="font-medium hover:text-primary" href="mailto:cotizaciones@gcf.mx">
-                cotizaciones@gcf.mx
+              <a className="font-medium hover:text-primary" href={CORREO_HREF}>
+                {CONTACTO_EMPRESA.correo}
               </a>
             </span>
             <span className="inline-flex items-center gap-2">
-              <MapPin className="size-4 text-primary" aria-hidden="true" /> Puebla, Puebla, México
+              <MapPin className="size-4 text-primary" aria-hidden="true" /> {LOCALIDAD_LEGAL}
             </span>
           </div>
         </section>
@@ -196,8 +196,8 @@ function Privacidad() {
         <section className="mt-4 border-t-4 border-primary bg-muted px-6 py-8 md:px-8">
           <h2 className="text-2xl font-bold uppercase">Dudas o inconformidades</h2>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">
-            Para cualquier duda sobre este aviso o el tratamiento de tus datos, escríbenos a
-            cotizaciones@gcf.mx. Si consideras que tu derecho a la protección de datos ha sido
+            Para cualquier duda sobre este aviso o el tratamiento de tus datos, escríbenos a{" "}
+            {CONTACTO_EMPRESA.correo}. Si consideras que tu derecho a la protección de datos ha sido
             vulnerado, puedes acudir ante la autoridad mexicana competente en materia de protección
             de datos personales.
           </p>

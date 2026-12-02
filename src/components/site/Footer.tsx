@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { CATEGORIES } from "@/lib/catalog";
 import { getAnniversaryYears } from "@/lib/company";
+import { CONTACTO_EMPRESA, DIRECCION_CALLE, DIRECCION_LOCALIDAD, horarioResumido } from "@/lib/contacto-empresa";
 import logo from "@/assets/logo-gcf.png";
 
 export function Footer() {
@@ -41,14 +42,14 @@ export function Footer() {
         <div>
           <p className="eyebrow text-brand-highlight">Matriz</p>
           <address className="mt-3 space-y-1 text-sm not-italic opacity-85">
-            <p>Calle 25 Sur 1710, Rivera de Santiago</p>
-            <p>C.P. 72410 Puebla, Pue.</p>
-            <p>Tel. 222 237 3450</p>
-            <p>cotizaciones@gcf.mx</p>
+            <p>{DIRECCION_CALLE}</p>
+            <p>{DIRECCION_LOCALIDAD}</p>
+            <p>Tel. {CONTACTO_EMPRESA.telefono}</p>
+            <p>{CONTACTO_EMPRESA.correo}</p>
           </address>
           <p className="mt-4 text-sm opacity-85">
             Levanta tu pedido en línea las 24 horas. Las entregas se realizan únicamente en horario
-            comercial: Lun–Vie 8:00–18:00 y Sáb 8:30–14:00.
+            comercial: {horarioResumido()}.
           </p>
         </div>
       </div>

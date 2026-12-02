@@ -11,6 +11,7 @@ import { useCart } from "@/lib/cart";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { BillingSection } from "@/components/site/BillingSection";
+import { DIRECCION_RECOLECCION } from "@/lib/contacto-empresa";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -189,7 +190,7 @@ function Checkout() {
                     <Store className="size-4 text-primary" /> Recoger en sucursal
                   </span>
                   <span className="mt-1 block text-sm text-muted-foreground">
-                    25 Sur 1710, Rivera de Santiago. Listo en 2 h hábiles.
+                    {DIRECCION_RECOLECCION}. Listo en 2 h hábiles.
                   </span>
                 </span>
               </Label>
