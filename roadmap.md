@@ -10,3 +10,8 @@
 - [x] Crear aviso de privacidad mexicano y enlazarlo desde el pie de página.
 - [x] Recortar e integrar el retrato de Alejandro Castell Romero.
 - [x] Verificar ambas páginas en escritorio y móvil.
+
+- [x] Confirmar el título de inicio solicitado.
+- [x] Retirar provisionalmente las 14 fotos alojadas en assets de Lovable.
+- [x] Guardar solicitudes sin SELECT y generar folios locales de 8 caracteres.
+- [x] Dejar solo transferencia SPEI en checkout y actualizar el aviso del pie.

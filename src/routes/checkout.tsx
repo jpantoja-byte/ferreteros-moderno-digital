@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { CheckCircle2, CreditCard, Lock, Store, Truck } from "lucide-react";
+import { CheckCircle2, Store, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,13 +16,13 @@ import { DIRECCION_RECOLECCION } from "@/lib/contacto-empresa";
 export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
-      { title: "Pago en línea | Artículos Ferreteros de Puebla" },
+      { title: "Finaliza tu pedido | Artículos Ferreteros de Puebla" },
       {
         name: "description",
         content:
-          "Finaliza tu compra con pago seguro con tarjeta de crédito o débito y elige entrega a domicilio o recolección en sucursal.",
+          "Finaliza tu pedido con pago por transferencia SPEI y elige entrega a domicilio o recolección en sucursal.",
       },
-      { property: "og:title", content: "Pago en línea | Artículos Ferreteros de Puebla" },
+      { property: "og:title", content: "Finaliza tu pedido | Artículos Ferreteros de Puebla" },
       {
         property: "og:description",
         content: "Checkout seguro con entrega sin costo en la zona metropolitana de Puebla.",
@@ -37,7 +37,7 @@ export const Route = createFileRoute("/checkout")({
 function Checkout() {
   const { items, subtotal, iva, total, clear } = useCart();
   const [entrega, setEntrega] = useState("domicilio");
-  const [pago, setPago] = useState("tarjeta");
+  const pago = "transferencia";
   const [procesando, setProcesando] = useState(false);
   const [orden, setOrden] = useState<string | null>(null);
   const [requiereFactura, setRequiereFactura] = useState(false);
@@ -106,38 +106,38 @@ function Checkout() {
       precio: i.product.price,
       importe: i.product.price * i.qty,
     }));
-    const { data, error } = await supabase
-      .from("solicitudes")
-      .insert({
-        nombre: g("nombre").slice(0, 150),
-        telefono: g("tel").slice(0, 40),
-        email: g("email").slice(0, 255),
-        empresa: g("empresa") || null,
-        tipo: "pedido",
-        mensaje: `Pedido en línea · entrega: ${entrega} · pago: ${pago} · total ${formatMXN(total)}`,
-        productos,
-        estado: "nueva",
-        facturacion,
-        entrega:
-          entrega === "domicilio"
-            ? { tipo: "domicilio", calle: g("calle"), colonia: g("colonia"), cp: g("cp") }
-            : { tipo: "sucursal" },
-      })
-      .select("id")
-      .single();
+    const { error } = await supabase.from("solicitudes").insert({
+      nombre: g("nombre").slice(0, 150),
+      telefono: g("tel").slice(0, 40),
+      email: g("email").slice(0, 255),
+      empresa: g("empresa") || null,
+      tipo: "pedido",
+      mensaje: `Pedido en línea · entrega: ${entrega} · pago: ${pago} · total ${formatMXN(total)}`,
+      productos,
+      estado: "nueva",
+      facturacion,
+      entrega:
+        entrega === "domicilio"
+          ? { tipo: "domicilio", calle: g("calle"), colonia: g("colonia"), cp: g("cp") }
+          : { tipo: "sucursal" },
+    });
     setProcesando(false);
     if (error) {
       toast.error("No pudimos registrar tu pedido", { description: "Intenta de nuevo o escríbenos por WhatsApp." });
       return;
     }
-    setOrden(`AFP-${data.id.slice(0, 8).toUpperCase()}`);
+    const folioLocal = Array.from(
+      crypto.getRandomValues(new Uint8Array(8)),
+      (byte) => "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[byte % 36],
+    ).join("");
+    setOrden(`AFP-${folioLocal}`);
     clear();
   }
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
       <p className="eyebrow text-primary">Checkout seguro</p>
-      <h1 className="mt-2 text-5xl font-bold uppercase">Finaliza tu compra</h1>
+      <h1 className="mt-2 text-5xl font-bold uppercase">Finaliza tu pedido</h1>
 
       <form className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_.8fr]" onSubmit={onSubmit}>
         <div className="space-y-8">
@@ -224,49 +224,11 @@ function Checkout() {
 
           <section className="rounded-lg border bg-card p-6 shadow-card">
             <h2 className="text-2xl font-bold uppercase">Pago</h2>
-            <RadioGroup value={pago} onValueChange={setPago} className="mt-4 grid gap-3 sm:grid-cols-2">
-              <Label
-                htmlFor="tarjeta"
-                className="flex cursor-pointer items-center gap-3 rounded-md border p-4 has-[:checked]:border-primary"
-              >
-                <RadioGroupItem value="tarjeta" id="tarjeta" />
-                <span className="flex items-center gap-2 font-semibold">
-                  <CreditCard className="size-4 text-primary" /> Tarjeta de crédito o débito
-                </span>
-              </Label>
-              <Label
-                htmlFor="transferencia"
-                className="flex cursor-pointer items-center gap-3 rounded-md border p-4 has-[:checked]:border-primary"
-              >
-                <RadioGroupItem value="transferencia" id="transferencia" />
-                <span className="font-semibold">Transferencia SPEI</span>
-              </Label>
-            </RadioGroup>
-
-            {pago === "tarjeta" ? (
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                <div className="space-y-1.5 sm:col-span-2">
-                  <Label htmlFor="card">Número de tarjeta</Label>
-                  <Input id="card" required inputMode="numeric" placeholder="4111 1111 1111 1111" />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="exp">Vencimiento</Label>
-                  <Input id="exp" required placeholder="MM/AA" />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="cvv">CVV</Label>
-                  <Input id="cvv" required inputMode="numeric" placeholder="123" />
-                </div>
-                <p className="sm:col-span-2 flex items-center gap-2 text-xs text-muted-foreground">
-                  <Lock className="size-3.5" /> Conexión cifrada. Aceptamos Visa, Mastercard, American
-                  Express y 6 meses sin intereses con bancos participantes.
-                </p>
-              </div>
-            ) : (
-              <p className="mt-4 rounded-md bg-muted p-4 text-sm text-muted-foreground">
-                Al confirmar te enviaremos los datos bancarios y tu pedido se aparta por 24 horas.
-              </p>
-            )}
+            <p className="mt-4 rounded-md bg-muted p-4 text-sm text-muted-foreground">
+              Por el momento el pago es por transferencia SPEI. Al confirmar te enviaremos los datos
+              bancarios y tu pedido se aparta por 24 horas. El pago con tarjeta estará disponible
+              próximamente.
+            </p>
           </section>
         </div>
 
@@ -305,7 +267,7 @@ function Checkout() {
             <span>{formatMXN(total)}</span>
           </div>
           <Button type="submit" size="lg" className="mt-6 w-full" disabled={procesando}>
-            {procesando ? "Procesando pago…" : `Pagar ${formatMXN(total)}`}
+            {procesando ? "Enviando pedido…" : `Enviar pedido · ${formatMXN(total)}`}
           </Button>
           <p className="mt-3 text-center text-xs text-muted-foreground">
             ¿Prefieres asesoría? Escríbenos por WhatsApp y completamos tu pedido contigo.

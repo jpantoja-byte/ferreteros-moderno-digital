@@ -61,20 +61,16 @@ export function OrderRequestForm({ tipo = "pedido" }: { tipo?: "pedido" | "cotiz
       importe: i.product.price * i.qty,
     }));
 
-    const { data, error } = await supabase
-      .from("solicitudes")
-      .insert({
-        nombre: parsed.data.nombre,
-        telefono: parsed.data.telefono,
-        email: parsed.data.email,
-        empresa: parsed.data.empresa ?? null,
-        tipo,
-        mensaje: parsed.data.mensaje,
-        productos,
-        estado: "nueva",
-      })
-      .select("id")
-      .single();
+    const { error } = await supabase.from("solicitudes").insert({
+      nombre: parsed.data.nombre,
+      telefono: parsed.data.telefono,
+      email: parsed.data.email,
+      empresa: parsed.data.empresa ?? null,
+      tipo,
+      mensaje: parsed.data.mensaje,
+      productos,
+      estado: "nueva",
+    });
 
     setEnviando(false);
 
@@ -83,7 +79,11 @@ export function OrderRequestForm({ tipo = "pedido" }: { tipo?: "pedido" | "cotiz
       return;
     }
 
-    setFolio(data.id.slice(0, 8).toUpperCase());
+    const folioLocal = Array.from(
+      crypto.getRandomValues(new Uint8Array(8)),
+      (byte) => "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[byte % 36],
+    ).join("");
+    setFolio(folioLocal);
     clear();
     e.currentTarget.reset();
     toast.success("Solicitud registrada", { description: "Un asesor te contactará en horario hábil." });

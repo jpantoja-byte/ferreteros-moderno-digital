@@ -58,7 +58,7 @@ export function Footer() {
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs opacity-70 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Artículos Ferreteros de Puebla S.A. de C.V.</p>
           <div className="flex flex-wrap items-center gap-3">
-            <span>Pagos seguros con tarjeta de crédito, débito y 6 MSI participantes.</span>
+            <span>Pago por transferencia SPEI. Pago con tarjeta próximamente.</span>
             <Link to="/privacidad" className="font-medium underline underline-offset-4 hover:text-brand-highlight">
               Aviso de privacidad
             </Link>
