@@ -70,9 +70,9 @@ function Index() {
               Celebrando nuestro {years}° aniversario
             </p>
             <h1 className="mt-3 text-5xl font-bold uppercase leading-[0.95] md:text-7xl">
-              Todo para gas
+              Todo en plomería
               <br />
-              y ferretería
+              y gas
             </h1>
             <p className="mt-5 max-w-xl text-base opacity-85 md:text-lg">
               {years} años abasteciendo plomeros, constructoras e industria con precios justos.
