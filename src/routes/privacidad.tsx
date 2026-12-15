@@ -111,11 +111,13 @@ const sections = [
     title: "Cookies y tecnologías similares",
     content: (
       <p>
-        El sitio puede utilizar cookies necesarias para recordar el carrito, mantener sesiones,
-        conservar preferencias y proteger la navegación. Tu navegador permite bloquearlas o
-        eliminarlas; hacerlo puede limitar algunas funciones del sitio. Si incorporamos cookies de
-        medición o publicidad no indispensables, se informará su uso y se ofrecerán los controles
-        correspondientes.
+        El sitio utiliza cookies necesarias para recordar el carrito, mantener sesiones, conservar
+        preferencias y proteger la navegación. También utilizamos cookies de medición de Google
+        Analytics, administradas mediante Google Tag Manager, para obtener estadísticas sobre las
+        visitas, las páginas consultadas y el uso del sitio. Estas cookies pueden recopilar datos
+        técnicos como el tipo de dispositivo, el navegador, la dirección IP y la actividad de
+        navegación. Tu navegador permite bloquearlas o eliminarlas; hacerlo puede limitar algunas
+        funciones del sitio.
       </p>
     ),
   },
