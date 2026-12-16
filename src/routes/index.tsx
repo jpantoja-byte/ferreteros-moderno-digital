@@ -24,7 +24,11 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Ferretería, tubería, plomería, bombas y calentadores en Puebla. Cotiza por WhatsApp, paga en línea y recibe sin costo en la zona metropolitana.",
+          "Ferretería, tubería, plomería, bombas y calentadores en Puebla. Cotiza por WhatsApp, levanta tu pedido en línea, paga por transferencia SPEI y recibe sin costo en la zona metropolitana.",
+      },
+      {
+        name: "google-site-verification",
+        content: "dJpPGDutqagaCa-5QXAGiZKKkwH0-TH8W8It2tL93sE",
       },
       { property: "og:title", content: "Artículos Ferreteros de Puebla" },
       {

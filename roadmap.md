@@ -15,3 +15,9 @@
 - [x] Retirar provisionalmente las 14 fotos alojadas en assets de Lovable.
 - [x] Guardar solicitudes sin SELECT y generar folios locales de 8 caracteres.
 - [x] Dejar solo transferencia SPEI en checkout y actualizar el aviso del pie.
+
+- [x] Instalar el ID de medición G-N2Z5HY7D21 junto a GTM-WB3X9QGD.
+- [x] Agregar la verificación de Google Search Console solo en inicio.
+- [x] Crear sitemap.xml y enlazarlo desde robots.txt con el dominio gcf.mx.
+- [x] Confirmar la mención de cookies de Google Analytics en privacidad.
+- [x] Actualizar las metadescripciones principales para pedido en línea y pago SPEI.

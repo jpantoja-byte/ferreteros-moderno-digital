@@ -89,7 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Tubería, plomería, bombas, calentadores y ferretería en Puebla. Compra en línea, paga con tarjeta y recibe sin costo en la zona metropolitana.",
+          "Tubería, plomería, bombas, calentadores y ferretería en Puebla. Levanta tu pedido en línea, paga por transferencia SPEI y recibe sin costo en la zona metropolitana.",
       },
       { name: "author", content: "Artículos Ferreteros de Puebla S.A. de C.V." },
       { property: "og:type", content: "website" },
@@ -112,6 +112,14 @@ w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
 var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
 j.id='gcf-gtm';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
 f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WB3X9QGD');`,
+      },
+      {
+        children: `(function(w,d,s){if(d.getElementById('gcf-ga'))return;
+w.dataLayer=w.dataLayer||[];w.gtag=w.gtag||function(){w.dataLayer.push(arguments);};
+w.gtag('js',new Date());w.gtag('config','G-N2Z5HY7D21');
+var j=d.createElement(s);j.id='gcf-ga';j.async=true;
+j.src='https://www.googletagmanager.com/gtag/js?id=G-N2Z5HY7D21';
+d.head.appendChild(j);})(window,document,'script');`,
       },
     ],
   }),
