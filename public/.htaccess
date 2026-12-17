@@ -1,7 +1,22 @@
-# IONOS / Apache: serve static files, fall back to the SPA shell for app routes.
+# IONOS / Apache: canonical host, legacy PHP and static SPA routes.
 Options -MultiViews
 RewriteEngine On
+
+# Redirect www to the canonical host.
+RewriteCond %{HTTP_HOST} ^www\.gcf\.mx$ [NC]
+RewriteRule ^ https://gcf.mx%{REQUEST_URI} [R=301,L]
+
+# Retired PHP URLs are permanently gone.
+RewriteRule \.php$ - [NC,G,L]
+
+# Serve real files and directories unchanged.
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
-RewriteRule ^ /_shell.html [L]
+
+# Only internal account routes use the SPA shell.
+RewriteRule ^admin(?:/|$) /_shell.html [L]
+RewriteRule ^reset-password/?$ /_shell.html [L]
+
+# Every other unknown URL returns 404.
+RewriteRule ^ - [R=404,L]

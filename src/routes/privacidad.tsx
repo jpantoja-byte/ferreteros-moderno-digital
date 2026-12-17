@@ -23,6 +23,7 @@ export const Route = createFileRoute("/privacidad")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: "https://gcf.mx/privacidad/" }],
   }),
   component: Privacidad,
 });
