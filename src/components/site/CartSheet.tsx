@@ -27,7 +27,7 @@ export function CartSheet() {
         <SheetHeader>
           <SheetTitle className="text-2xl">Tu pedido</SheetTitle>
           <SheetDescription>
-            Precios con IVA incluido. Envío sin costo en zona metropolitana de Puebla.
+            Precios con IVA incluido. Envío sin costo solo en la zona metropolitana de Puebla.
           </SheetDescription>
         </SheetHeader>
 
@@ -101,7 +101,7 @@ export function CartSheet() {
               </div>
             </div>
             <Button asChild size="lg" onClick={() => setOpen(false)}>
-              <Link to="/checkout">Pagar en línea</Link>
+              <Link to="/checkout">Continuar pedido · pago SPEI</Link>
             </Button>
             <Button asChild variant="outline" onClick={() => setOpen(false)}>
               <a href={waLink(waMessage)} target="_blank" rel="noreferrer">

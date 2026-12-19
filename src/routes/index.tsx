@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Ferretería, tubería, plomería, bombas y calentadores en Puebla. Cotiza por WhatsApp, levanta tu pedido en línea, paga por transferencia SPEI y recibe sin costo en la zona metropolitana.",
+          "Ferretería, tubería, plomería, bombas y calentadores en Puebla. Cotiza por WhatsApp, levanta tu pedido en línea, paga por transferencia SPEI y recibe sin costo solo en la zona metropolitana de Puebla.",
       },
       {
         name: "google-site-verification",
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          `Celebramos ${getAnniversaryYears()} años surtiendo obra e industria en Puebla. Compra en línea con pago seguro y entrega sin cargo.`,
+          `Celebramos ${getAnniversaryYears()} años surtiendo obra e industria en Puebla. Levanta tu pedido en línea con pago seguro por transferencia SPEI y entrega sin cargo solo en la zona metropolitana de Puebla.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -45,8 +45,8 @@ export const Route = createFileRoute("/")({
 });
 
 const BENEFITS = [
-  { icon: Truck, title: "Pedidos 24/7, entrega en horario comercial", text: `Compra en línea a cualquier hora; entregamos sin cargo en la zona metropolitana ${horarioResumido()}.` },
-  { icon: CreditCard, title: "Pago en línea seguro", text: "Tarjeta de crédito, débito y 6 meses sin intereses con bancos participantes." },
+  { icon: Truck, title: "Pedidos 24/7, entrega en horario comercial", text: `Compra en línea a cualquier hora; entregamos sin cargo solo en la zona metropolitana de Puebla ${horarioResumido()}.` },
+  { icon: CreditCard, title: "Formas de pago", text: "En línea, pago seguro por transferencia SPEI al confirmar tu pedido. En tienda física aceptamos tarjeta de crédito y débito, con 6 meses sin intereses con bancos participantes" },
   { icon: BadgeCheck, title: "Marcas certificadas", text: "Rotoplas, Helvex, Urrea, Truper, Nacobre, Calorex y más, con garantía." },
   { icon: Wrench, title: "Asesoría técnica", text: "Personal especializado en hidráulica, gas y bombeo para tu proyecto." },
 ];
@@ -81,7 +81,7 @@ function Index() {
             </h1>
             <p className="mt-5 max-w-xl text-base opacity-85 md:text-lg">
               {years} años abasteciendo plomeros, constructoras e industria con precios justos.
-              Ahora también puedes armar tu pedido, pagarlo en línea y recibirlo sin costo.
+              Ahora también puedes armar tu pedido en línea, pagarlo por transferencia SPEI y recibirlo sin costo en la zona metropolitana de Puebla.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
@@ -184,7 +184,7 @@ function Index() {
             <p className="eyebrow text-primary">Servicio</p>
             <h2 className="mt-2 text-4xl font-bold uppercase">Tu material en obra, a tiempo</h2>
             <p className="mt-4 text-muted-foreground">
-              Programamos entregas en la zona metropolitana sin cargo adicional y coordinamos
+              Programamos entregas sin cargo adicional solo en la zona metropolitana de Puebla y coordinamos
               embarques foráneos. Compra en línea o comparte tu lista por WhatsApp y nosotros
               armamos el pedido.
             </p>

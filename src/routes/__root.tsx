@@ -89,7 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Tubería, plomería, bombas, calentadores y ferretería en Puebla. Levanta tu pedido en línea, paga por transferencia SPEI y recibe sin costo en la zona metropolitana.",
+          "Tubería, plomería, bombas, calentadores y ferretería en Puebla. Levanta tu pedido en línea, paga por transferencia SPEI y recibe sin costo solo en la zona metropolitana de Puebla.",
       },
       { name: "author", content: "Artículos Ferreteros de Puebla S.A. de C.V." },
       { property: "og:type", content: "website" },

@@ -21,3 +21,6 @@
 - [x] Crear sitemap.xml y enlazarlo desde robots.txt con el dominio gcf.mx.
 - [x] Confirmar la mención de cookies de Google Analytics en privacidad.
 - [x] Actualizar las metadescripciones principales para pedido en línea y pago SPEI.
+
+- [x] Aclarar pagos en línea por SPEI y tarjetas solo en tienda física en los textos del sitio.
+- [x] Aclarar el envío sin costo solo en la zona metropolitana de Puebla y verificar los elementos que deben conservarse.

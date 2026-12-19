@@ -25,7 +25,7 @@ export const Route = createFileRoute("/checkout")({
       { property: "og:title", content: "Finaliza tu pedido | Artículos Ferreteros de Puebla" },
       {
         property: "og:description",
-        content: "Checkout seguro con entrega sin costo en la zona metropolitana de Puebla.",
+        content: "Pago seguro por transferencia SPEI y entrega sin costo solo en la zona metropolitana de Puebla.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -176,7 +176,7 @@ function Checkout() {
                     <Truck className="size-4 text-primary" /> A domicilio
                   </span>
                   <span className="mt-1 block text-sm text-muted-foreground">
-                    Sin costo en zona metropolitana de Puebla, 24–48 h.
+                    Sin costo solo en la zona metropolitana de Puebla, 24–48 h.
                   </span>
                 </span>
               </Label>
@@ -225,9 +225,10 @@ function Checkout() {
           <section className="rounded-lg border bg-card p-6 shadow-card">
             <h2 className="text-2xl font-bold uppercase">Pago</h2>
             <p className="mt-4 rounded-md bg-muted p-4 text-sm text-muted-foreground">
-              Por el momento el pago es por transferencia SPEI. Al confirmar te enviaremos los datos
-              bancarios y tu pedido se aparta por 24 horas. El pago con tarjeta estará disponible
-              próximamente.
+              El pago seguro en línea es únicamente por transferencia SPEI. Al confirmar te enviaremos
+              los datos bancarios y tu pedido se aparta por 24 horas. En tienda física aceptamos
+              tarjeta de crédito y débito, con 6 meses sin intereses con bancos participantes.
+              No se acepta pago con tarjeta en línea.
             </p>
           </section>
         </div>
@@ -257,7 +258,7 @@ function Checkout() {
               <span>{formatMXN(iva)}</span>
             </div>
             <div className="flex justify-between text-muted-foreground">
-              <span>Envío</span>
+              <span>Envío (solo zona metropolitana de Puebla)</span>
               <span>{envio === 0 ? "Sin costo" : formatMXN(envio)}</span>
             </div>
           </div>

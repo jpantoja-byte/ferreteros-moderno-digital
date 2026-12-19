@@ -33,7 +33,7 @@ const HITOS = [
   ],
   ["2004", "Ampliamos la línea a bombeo, calentadores y almacenamiento de agua."],
   ["2013", "Consolidamos el área de plomería profesional y venta a constructoras e industria."],
-  ["2026", "Lanzamos nuestra tienda en línea con pago con tarjeta y entrega programada."],
+  ["2026", "Lanzamos nuestra tienda en línea con pago por transferencia SPEI y entrega programada. El envío sin costo aplica solo en la zona metropolitana de Puebla. Las tarjetas de crédito y débito, con 6 meses sin intereses con bancos participantes, se aceptan solo en tienda física."],
 ];
 
 function Nosotros() {

@@ -22,7 +22,7 @@ export function Footer() {
           </p>
           <p className="mt-4 max-w-md text-sm opacity-80">
             {years} años surtiendo obra, plomería e industria en Puebla con precios justos y
-            entrega sin cargo en la zona metropolitana.
+            entrega sin cargo solo en la zona metropolitana de Puebla.
           </p>
         </div>
 
@@ -58,7 +58,7 @@ export function Footer() {
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs opacity-70 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Artículos Ferreteros de Puebla S.A. de C.V.</p>
           <div className="flex flex-wrap items-center gap-3">
-            <span>Pago por transferencia SPEI. Pago con tarjeta próximamente.</span>
+            <span>Pago seguro en línea por transferencia SPEI. Tarjetas de crédito y débito, con 6 meses sin intereses con bancos participantes, solo en tienda física.</span>
             <Link to="/privacidad" className="font-medium underline underline-offset-4 hover:text-brand-highlight">
               Aviso de privacidad
             </Link>

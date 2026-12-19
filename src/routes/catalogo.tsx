@@ -21,12 +21,12 @@ export const Route = createFileRoute("/catalogo")({
       {
         name: "description",
         content:
-          "Compra tubería, conexiones, bombas, calentadores, tinacos y herramienta con precios actualizados y pago en línea. Entrega sin costo en Puebla.",
+          "Compra tubería, conexiones, bombas, calentadores, tinacos y herramienta con precios actualizados y pago en línea por transferencia SPEI. Entrega sin costo solo en la zona metropolitana de Puebla.",
       },
       { property: "og:title", content: "Catálogo en línea | Artículos Ferreteros de Puebla" },
       {
         property: "og:description",
-        content: "Más de 18 productos de plomería, gas y ferretería con compra y pago en línea.",
+        content: "Más de 18 productos de plomería, gas y ferretería con pedidos en línea y pago seguro por transferencia SPEI.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -68,7 +68,9 @@ function Catalogo() {
       <h1 className="mt-2 text-5xl font-bold uppercase">Catálogo</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">
         Precios con IVA incluido y existencias de nuestra matriz en Puebla. Agrega al carrito y paga
-        con tarjeta, o envía tu lista por WhatsApp.
+        en línea por transferencia SPEI al confirmar tu pedido, o envía tu lista por WhatsApp. En tienda
+        física aceptamos tarjeta de crédito y débito, con 6 meses sin intereses con bancos participantes.
+        El envío sin costo aplica solo en la zona metropolitana de Puebla.
       </p>
 
       <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center">

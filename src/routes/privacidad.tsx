@@ -40,9 +40,9 @@ const sections = [
           dispositivo y cookies.
         </p>
         <p>
-          No solicitamos datos personales sensibles. Los datos de tarjeta son procesados por la
-          plataforma de pagos correspondiente; Artículos Ferreteros de Puebla no conserva el número
-          completo de la tarjeta ni su código de seguridad.
+          No solicitamos datos personales sensibles ni datos de tarjeta en este sitio. El pago en línea
+          es únicamente por transferencia SPEI al confirmar tu pedido. Las tarjetas de crédito y
+          débito, con 6 meses sin intereses con bancos participantes, se aceptan solo en tienda física.
         </p>
       </>
     ),
