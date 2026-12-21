@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { BillingSection } from "@/components/site/BillingSection";
 import { DIRECCION_RECOLECCION } from "@/lib/contacto-empresa";
+import { enviarCopiaCrm } from "@/lib/crm";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -86,6 +87,11 @@ function Checkout() {
     const fd = new FormData(e.currentTarget);
     const g = (k: string) => String(fd.get(k) ?? "").trim();
     setProcesando(true);
+    const folioLocal = Array.from(
+      crypto.getRandomValues(new Uint8Array(8)),
+      (byte) => "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[byte % 36],
+    ).join("");
+    const folioPedido = `AFP-${folioLocal}`;
     const facturacion = requiereFactura
       ? {
           rfc: g("rfc").toUpperCase(),
@@ -126,11 +132,23 @@ function Checkout() {
       toast.error("No pudimos registrar tu pedido", { description: "Intenta de nuevo o escríbenos por WhatsApp." });
       return;
     }
-    const folioLocal = Array.from(
-      crypto.getRandomValues(new Uint8Array(8)),
-      (byte) => "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[byte % 36],
-    ).join("");
-    setOrden(`AFP-${folioLocal}`);
+    void enviarCopiaCrm({
+      folio: folioPedido,
+      tipo: "pedido",
+      nombre: g("nombre").slice(0, 150),
+      empresa: g("empresa"),
+      telefono: g("tel").slice(0, 40),
+      email: g("email").slice(0, 255),
+      mensaje: `Pedido en línea · entrega: ${entrega} · pago: ${pago} · total ${formatMXN(total)}`,
+      productos: productos.map((p) => `${p.cantidad} x ${p.nombre} (${p.sku}) — ${formatMXN(p.importe)}`).join("\n"),
+      total: formatMXN(total),
+      entrega: entrega === "domicilio"
+        ? `Domicilio: ${g("calle")}, ${g("colonia")}, ${g("cp")}`
+        : "Recolección en sucursal",
+      origen: "gcf.mx/checkout",
+      sitio_web: g("sitio_web"),
+    });
+    setOrden(folioPedido);
     clear();
   }
 
@@ -140,6 +158,9 @@ function Checkout() {
       <h1 className="mt-2 text-5xl font-bold uppercase">Finaliza tu pedido</h1>
 
       <form className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_.8fr]" onSubmit={onSubmit}>
+        <div hidden aria-hidden="true">
+          <input type="text" name="sitio_web" tabIndex={-1} autoComplete="off" defaultValue="" />
+        </div>
         <div className="space-y-8">
           <section className="rounded-lg border bg-card p-6 shadow-card">
             <h2 className="text-2xl font-bold uppercase">Datos de contacto</h2>

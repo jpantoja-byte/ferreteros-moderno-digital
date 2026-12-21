@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Agregar copia no bloqueante al CRM de Google en contacto y checkout, conservando el guardado principal.
+- [x] Verificar folios, campos enviados y comportamiento ante fallos o demora del CRM (pruebas simuladas; recepción real en Google pendiente de comprobar por el propietario).
+
 - [x] Aplicar el azul corporativo del logo a los colores del sitio.
 - [x] Incorporar nueve fotografías reales de marcas y distribuidores, sin recortes de producto.
 - [x] Lote 2 (5 fotos verificadas): codo cobre, medidor, presurizadora, sumergible, calentador de paso.

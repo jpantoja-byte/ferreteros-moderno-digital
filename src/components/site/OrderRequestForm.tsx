@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { formatMXN, waLink } from "@/lib/catalog";
 import { useCart } from "@/lib/cart";
+import { enviarCopiaCrm } from "@/lib/crm";
 
 const schema = z.object({
   nombre: z.string().trim().min(3, "Escribe tu nombre completo").max(120),
@@ -32,7 +33,8 @@ export function OrderRequestForm({ tipo = "pedido" }: { tipo?: "pedido" | "cotiz
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const fd = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const fd = new FormData(form);
     const parsed = schema.safeParse({
       nombre: fd.get("nombre"),
       telefono: fd.get("telefono"),
@@ -50,6 +52,11 @@ export function OrderRequestForm({ tipo = "pedido" }: { tipo?: "pedido" | "cotiz
     }
     setErrors({});
     setEnviando(true);
+
+    const folioLocal = Array.from(
+      crypto.getRandomValues(new Uint8Array(8)),
+      (byte) => "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[byte % 36],
+    ).join("");
 
     const productos = items.map((i) => ({
       sku: i.product.sku,
@@ -79,13 +86,23 @@ export function OrderRequestForm({ tipo = "pedido" }: { tipo?: "pedido" | "cotiz
       return;
     }
 
-    const folioLocal = Array.from(
-      crypto.getRandomValues(new Uint8Array(8)),
-      (byte) => "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[byte % 36],
-    ).join("");
+    void enviarCopiaCrm({
+      folio: folioLocal,
+      tipo,
+      nombre: parsed.data.nombre,
+      empresa: parsed.data.empresa ?? "",
+      telefono: parsed.data.telefono,
+      email: parsed.data.email,
+      mensaje: parsed.data.mensaje,
+      productos: productos.map((p) => `${p.cantidad} x ${p.nombre} (${p.sku}) — ${formatMXN(p.importe)}`).join("\n"),
+      total: items.length ? formatMXN(total) : "",
+      entrega: "",
+      origen: "gcf.mx/contacto",
+      sitio_web: String(fd.get("sitio_web") ?? ""),
+    });
     setFolio(folioLocal);
     clear();
-    e.currentTarget.reset();
+    form.reset();
     toast.success("Solicitud registrada", { description: "Un asesor te contactará en horario hábil." });
   }
 
@@ -98,6 +115,9 @@ export function OrderRequestForm({ tipo = "pedido" }: { tipo?: "pedido" | "cotiz
 
   return (
     <form className="rounded-lg border bg-card p-6 shadow-card" onSubmit={onSubmit}>
+      <div hidden aria-hidden="true">
+        <input type="text" name="sitio_web" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </div>
       <h2 className="text-2xl font-bold uppercase">Solicitud de pedido</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         Recibimos solicitudes las 24 horas; las entregas se realizan en horario comercial.
