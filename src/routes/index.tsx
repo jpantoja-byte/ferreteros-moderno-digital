@@ -62,7 +62,7 @@ function Index() {
         <div className="mx-auto flex max-w-7xl items-start justify-center gap-3 px-4 py-5 md:items-center">
           <Clock className="mt-0.5 size-6 shrink-0 md:mt-0" aria-hidden="true" />
           <p className="text-base font-semibold leading-relaxed md:text-center md:text-lg">
-            Nuevo horario a partir del 2 de enero de 2027: lunes a viernes de 8:00 a 18:00 y sábado de 9:00 a 14:00
+            Nuevo horario a partir del 2 de enero de 2027: lunes a viernes de 8:00 a 18:00 y sábado de 8:00 a 14:00
           </p>
         </div>
       </aside>
